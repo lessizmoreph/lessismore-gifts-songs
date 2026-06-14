@@ -98,18 +98,19 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
 .form-textarea { resize: vertical; min-height: 120px; }
 .form-hint { font-size: 12px; color: var(--brown-mid); margin-top: 5px; }
 
-/* ── CONTACT METHOD ── */
-.contact-pills { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 14px; }
-@media (max-width:480px) { .contact-pills { grid-template-columns: repeat(2,1fr); } }
-.contact-pill { display:flex; flex-direction:column; align-items:center; gap:5px; padding:14px 8px; background:var(--white); border:2px solid var(--gold-pale); border-radius:12px; cursor:pointer; transition:all .2s; font-family:var(--body); font-size:12px; font-weight:700; color:var(--brown-deep); line-height:1.2; }
-.contact-pill:hover { border-color:var(--gold); background:#FDF8F0; transform:translateY(-2px); }
-.contact-pill.selected { border-color:var(--gold); background:var(--gold); color:var(--white); box-shadow:0 6px 20px rgba(184,137,42,.28); transform:translateY(-2px); }
-.contact-pill__icon { font-size:22px; }
-.contact-section { display:none; }
-.contact-section.show { display:block; animation:stepIn .25s ease; }
-.messenger-box { background:#EEF3FF; border:1.5px solid #A8BFF8; border-radius:12px; padding:16px 18px; margin-bottom:14px; font-size:14px; color:#1a3570; line-height:1.7; }
-.messenger-box a.fb-btn { display:inline-flex; align-items:center; gap:8px; background:#1877F2; color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13px; margin-top:10px; transition:background .2s; }
-.messenger-box a.fb-btn:hover { background:#1560cc; }
+/* ── ORDER ID / SUCCESS ── */
+.order-id-wrap { margin: 24px auto 28px; max-width: 420px; }
+.order-id-label { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brown-mid); margin-bottom: 10px; }
+.order-id-box { display: flex; align-items: center; gap: 10px; background: var(--white); border: 2px solid var(--gold); border-radius: 14px; padding: 14px 18px; }
+.order-id-code { font-family: 'Courier New', monospace; font-size: 22px; font-weight: 700; color: var(--brown-deep); letter-spacing: .06em; flex: 1; text-align: center; }
+.copy-btn { background: var(--gold); color: var(--white); border: none; border-radius: 8px; padding: 9px 16px; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.copy-btn:hover { background: var(--brown); }
+.copy-btn.copied { background: #2e7d32; }
+.order-id-hint { font-size: 13px; color: var(--brown-mid); margin-top: 10px; line-height: 1.65; }
+.fb-action-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: #1877F2; color: #fff; padding: 16px 32px; border-radius: 50px; font-size: 16px; font-weight: 700; text-decoration: none; margin: 0 auto 16px; box-shadow: 0 4px 20px rgba(24,119,242,.35); transition: all .2s; }
+.fb-action-btn:hover { background: #1560cc; transform: translateY(-2px); }
+.success-back { display: inline-block; margin-top: 8px; color: var(--brown-mid); font-size: 14px; text-decoration: none; transition: color .2s; }
+.success-back:hover { color: var(--gold); }
 
 /* ── NOTICE ── */
 .notice { background: linear-gradient(135deg,#FDF8F0,#F8F3EC); border: 1.5px solid var(--gold-pale); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 28px; font-size: 14px; color: var(--brown); }
@@ -291,41 +292,9 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
       <p class="form-hint" style="font-size:13px;color:var(--brown);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;line-height:1.6">💛 <strong>Please be as specific as possible.</strong> Our lyricists craft every line around real details — names, memories, inside jokes, favourite phrases. Vague submissions (e.g. "she's a great person") may cause delays while we follow up for more information. The richer your story, the more beautiful the song.</p>
     </div>
     <div class="form-group">
-      <label class="form-label">Best way to reach you *</label>
-      <div class="contact-pills">
-        <button type="button" class="contact-pill" data-method="Viber" onclick="selectContactMethod(this)">
-          <span class="contact-pill__icon">📲</span>Viber
-        </button>
-        <button type="button" class="contact-pill" data-method="WhatsApp" onclick="selectContactMethod(this)">
-          <span class="contact-pill__icon">💬</span>WhatsApp
-        </button>
-        <button type="button" class="contact-pill" data-method="Messenger" onclick="selectContactMethod(this)">
-          <span class="contact-pill__icon">🔵</span>Messenger
-        </button>
-        <button type="button" class="contact-pill" data-method="Email" onclick="selectContactMethod(this)">
-          <span class="contact-pill__icon">✉️</span>Email
-        </button>
-      </div>
-      <!-- Viber / WhatsApp -->
-      <div class="contact-section" id="contact-phone-wrap">
-        <input class="form-input" id="f-contact-phone" type="tel" placeholder="Your number e.g. 09171234567">
-        <p class="form-hint">We'll message you as soon as your song is ready!</p>
-      </div>
-      <!-- Facebook Messenger -->
-      <div class="contact-section" id="contact-messenger-wrap">
-        <div class="messenger-box">
-          <strong>Step 1 — Send us a message on Facebook</strong> so we can open your chat thread.<br>
-          <a href="https://www.facebook.com/share/1F7CRmAGyp/" target="_blank" rel="noopener" class="fb-btn">💬 Message Us on Facebook</a>
-        </div>
-        <label class="form-label" for="f-contact-fbname">Your Facebook Name *</label>
-        <input class="form-input" id="f-contact-fbname" type="text" placeholder="e.g. Maria Santos — exactly as on your profile">
-        <p class="form-hint">So we can find your message and reply to the right person!</p>
-      </div>
-      <!-- Email -->
-      <div class="contact-section" id="contact-email-wrap">
-        <input class="form-input" id="f-contact-email" type="email" placeholder="Your email address e.g. maria@gmail.com">
-        <p class="form-hint">We'll send the finished song directly to your inbox!</p>
-      </div>
+      <label class="form-label" for="f-email">Your Email Address *</label>
+      <input class="form-input" id="f-email" type="email" placeholder="e.g. maria@gmail.com">
+      <p class="form-hint">We'll send your finished song file to this address. We'll follow up with you through Facebook Messenger. 💛</p>
     </div>
     <!-- Photo/video files — shown only for Slideshow or Cinematic packages -->
     <div class="form-group" id="f-photos-group" style="display:none">
@@ -365,9 +334,22 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
   <div class="step-panel" id="panel-success">
     <div class="success-screen">
       <div class="success-icon">🎵</div>
-      <h2 class="success-title">Order Received!</h2>
-      <p class="success-sub" id="successMsg">Thank you! We'll reach out within 24 hours via your preferred channel. Get excited — your story is about to become music. 💛</p>
-      <a href="index.html" class="success-btn">← Back to Less Is More Gifts</a>
+      <h2 class="success-title">Order Submitted!</h2>
+      <p class="success-sub">Your details are with us. Complete your order with one final step — copy your Order ID and send it to us on Facebook Messenger so we can get started!</p>
+
+      <div class="order-id-wrap">
+        <p class="order-id-label">Your Order ID</p>
+        <div class="order-id-box">
+          <span class="order-id-code" id="orderIdDisplay">—</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyOrderId()">Copy</button>
+        </div>
+        <p class="order-id-hint">📋 Send this ID to us on Facebook Messenger so we can match your order and begin creating your song. We'll confirm within 24 hours!</p>
+      </div>
+
+      <a href="https://www.facebook.com/share/1F7CRmAGyp/" target="_blank" rel="noopener" class="fb-action-btn">
+        💬 Message Us on Facebook →
+      </a>
+      <a href="index.html" class="success-back">← Back to Less Is More Gifts</a>
     </div>
   </div>
 
@@ -462,42 +444,15 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
   document.getElementById('next-2').addEventListener('click', function () { goToStep(3); });
   document.getElementById('next-3').addEventListener('click', function () { goToStep(4); });
 
-  /* ── Contact method selection ── */
+  /* ── Form validation ── */
   function checkFormValidity() {
     var name      = document.getElementById('f-name').value.trim();
     var recipient = document.getElementById('f-recipient').value.trim();
     var story     = document.getElementById('f-story').value.trim();
-    var method    = answers.contactMethod || '';
-    var detail    = '';
-    if (method === 'Messenger') detail = document.getElementById('f-contact-fbname').value.trim();
-    else if (method === 'Email') detail = document.getElementById('f-contact-email').value.trim();
-    else if (method) detail = document.getElementById('f-contact-phone').value.trim();
-    document.getElementById('next-4').disabled = !(name && recipient && story && method && detail);
+    var email     = document.getElementById('f-email').value.trim();
+    document.getElementById('next-4').disabled = !(name && recipient && story && email);
   }
-
-  window.selectContactMethod = function (btn) {
-    document.querySelectorAll('.contact-pill').forEach(function (b) { b.classList.remove('selected'); });
-    btn.classList.add('selected');
-    answers.contactMethod = btn.dataset.method;
-    document.getElementById('contact-phone-wrap').classList.remove('show');
-    document.getElementById('contact-messenger-wrap').classList.remove('show');
-    document.getElementById('contact-email-wrap').classList.remove('show');
-    if (answers.contactMethod === 'Viber' || answers.contactMethod === 'WhatsApp') {
-      var ph = document.getElementById('f-contact-phone');
-      ph.placeholder = 'Your ' + answers.contactMethod + ' number e.g. 09171234567';
-      document.getElementById('contact-phone-wrap').classList.add('show');
-      ph.focus();
-    } else if (answers.contactMethod === 'Messenger') {
-      document.getElementById('contact-messenger-wrap').classList.add('show');
-      document.getElementById('f-contact-fbname').focus();
-    } else {
-      document.getElementById('contact-email-wrap').classList.add('show');
-      document.getElementById('f-contact-email').focus();
-    }
-    checkFormValidity();
-  };
-
-  ['f-contact-phone','f-contact-fbname','f-contact-email','f-name','f-recipient','f-story'].forEach(function (id) {
+  ['f-name','f-recipient','f-story','f-email'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', checkFormValidity);
   });
 
@@ -506,15 +461,10 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     answers.name      = document.getElementById('f-name').value.trim();
     answers.recipient = document.getElementById('f-recipient').value.trim();
     answers.story     = document.getElementById('f-story').value.trim();
+    answers.email     = document.getElementById('f-email').value.trim();
     answers.notes     = document.getElementById('f-notes').value.trim() || 'N/A';
     answers.photos    = document.getElementById('f-photos').value.trim() || '';
-    var method = answers.contactMethod || '';
-    var detail = '';
-    if (method === 'Messenger') detail = document.getElementById('f-contact-fbname').value.trim();
-    else if (method === 'Email') detail = document.getElementById('f-contact-email').value.trim();
-    else detail = document.getElementById('f-contact-phone').value.trim();
-    answers.contact = method + ': ' + detail;
-    if (!answers.name || !answers.recipient || !answers.story || !method || !detail) return;
+    if (!answers.name || !answers.recipient || !answers.story || !answers.email) return;
 
     var rows = [
       ['🎉 Occasion',  answers.occasion],
@@ -522,7 +472,7 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
       ['📦 Package',   answers.package],
       ['👤 For',       answers.recipient],
       ['📖 Story',     answers.story.length > 140 ? answers.story.slice(0,140) + '…' : answers.story],
-      ['📱 Contact via', answers.contact],
+      ['✉️ Email',     answers.email],
       ['📝 Notes',     answers.notes],
       ['🙍 Your Name', answers.name],
     ];
@@ -536,37 +486,63 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  /* ── Order ID ── */
+  function generateOrderId() {
+    var d = new Date();
+    var yy = String(d.getFullYear()).slice(-2);
+    var mm = String(d.getMonth() + 1).toString().padStart(2, '0');
+    var dd = String(d.getDate()).toString().padStart(2, '0');
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var rand = '';
+    for (var i = 0; i < 4; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+    return 'LIM-' + yy + mm + dd + '-' + rand;
+  }
+
+  window.copyOrderId = function () {
+    var code = document.getElementById('orderIdDisplay').textContent;
+    var btn  = document.getElementById('copyBtn');
+    function onCopied() {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2500);
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(onCopied).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); onCopied(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  };
+
   /* ── Submit ── */
   window.submitOrder = function () {
     var btn = document.getElementById('submitBtn');
     btn.disabled = true; btn.textContent = 'Sending…';
+    var orderId = generateOrderId();
     fetch('https://formsubmit.co/ajax/lessizmore.ph@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject:  'New Song Order — ' + answers.occasion,
+        _subject:  '[' + orderId + '] New Song Order — ' + answers.occasion,
         _template: 'table',
+        Order_ID:  orderId,
         Name:      answers.name,
+        Email:     answers.email,
         Occasion:  answers.occasion,
         Style:     answers.style,
         Package:   answers.package,
         For:       answers.recipient,
         Story:     answers.story,
-        Contact_via: answers.contact,
         Notes:     answers.notes,
         Photos:    answers.photos || 'N/A',
       })
     }).catch(function () {});
     document.getElementById('panel-5').classList.remove('active');
     document.getElementById('panel-success').classList.add('active');
-    var msgMap = {
-      Viber: "We'll message you on Viber within 24 hours. Get excited — your story is about to become music. 💛",
-      WhatsApp: "We'll message you on WhatsApp within 24 hours. Get excited — your story is about to become music. 💛",
-      Messenger: "Check Facebook Messenger — we'll reply to your message within 24 hours. Your story is about to become music. 💛",
-      Email: "Check your inbox — we'll email you within 24 hours. Your story is about to become music. 💛"
-    };
-    var m = document.getElementById('successMsg');
-    if (m && msgMap[answers.contactMethod]) m.textContent = msgMap[answers.contactMethod];
+    document.getElementById('orderIdDisplay').textContent = orderId;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
