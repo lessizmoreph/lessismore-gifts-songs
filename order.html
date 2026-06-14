@@ -139,6 +139,17 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
 .success-btn { display: inline-block; padding: 16px 40px; background: var(--gold); color: var(--white); border-radius: 50px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 4px 20px rgba(184,137,42,.32); transition: all .2s; }
 .success-btn:hover { background: var(--brown); transform: translateY(-2px); }
 
+/* ── FEATURED OCCASION CARD ── */
+.option-card.occ-featured { grid-column: 1/-1; flex-direction: row; padding: 18px 22px; justify-content: flex-start; gap: 16px; background: linear-gradient(135deg,#FDF8F0,#F5E8C8); border-color: var(--gold); border-width: 2px; position: relative; }
+.option-card.occ-featured .option-card__icon { font-size: 34px; flex-shrink: 0; }
+.option-card.occ-featured .occ-feat-text { flex: 1; text-align: left; }
+.option-card.occ-featured .option-card__label { font-size: 15px; display: block; }
+.option-card.occ-featured .occ-feat-sub { font-size: 11px; font-weight: 400; color: var(--brown-mid); margin-top: 2px; }
+.occ-feat-badge { background: var(--gold); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 10px; flex-shrink: 0; }
+.option-card.occ-featured.selected { background: var(--gold); }
+.option-card.occ-featured.selected .occ-feat-sub { color: rgba(255,255,255,.8); }
+.option-card.occ-featured.selected .occ-feat-badge { background: rgba(255,255,255,.25); }
+
 /* ── FOOTER ── */
 .order-footer { text-align: center; padding: 24px; font-size: 12px; color: var(--brown-mid); border-top: 1px solid var(--gold-pale); margin-top: 20px; }
 </style>
@@ -190,10 +201,18 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     <h2 class="step-question">What's the occasion?</h2>
     <p class="step-hint">Tap to select — we'll move to the next step automatically</p>
     <div class="option-grid">
+      <button class="option-card occ-featured" data-step="1" data-value="🎤 Business Jingle">
+        <span class="option-card__icon">🎤</span>
+        <div class="occ-feat-text">
+          <span class="option-card__label">Business Jingle</span>
+          <span class="occ-feat-sub">Make your brand unforgettable with a custom jingle</span>
+        </div>
+        <span class="occ-feat-badge">⭐ Most Requested</span>
+      </button>
       <button class="option-card" data-step="1" data-value="🎂 Birthday"><span class="option-card__icon">🎂</span><span class="option-card__label">Birthday</span></button>
       <button class="option-card" data-step="1" data-value="🎉 Debut (18th)"><span class="option-card__icon">🎉</span><span class="option-card__label">Debut (18th)</span></button>
-      <button class="option-card" data-step="1" data-value="💍 Anniversary"><span class="option-card__icon">💍</span><span class="option-card__label">Anniversary</span></button>
       <button class="option-card" data-step="1" data-value="💒 Wedding"><span class="option-card__icon">💒</span><span class="option-card__label">Wedding</span></button>
+      <button class="option-card" data-step="1" data-value="💍 Anniversary"><span class="option-card__icon">💍</span><span class="option-card__label">Anniversary</span></button>
       <button class="option-card" data-step="1" data-value="💌 Valentine's Day"><span class="option-card__icon">💌</span><span class="option-card__label">Valentine's Day</span></button>
       <button class="option-card" data-step="1" data-value="👨 Father's Day"><span class="option-card__icon">👨</span><span class="option-card__label">Father's Day</span></button>
       <button class="option-card" data-step="1" data-value="💐 Mother's Day"><span class="option-card__icon">💐</span><span class="option-card__label">Mother's Day</span></button>
@@ -203,7 +222,6 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
       <button class="option-card" data-step="1" data-value="🕊️ Memorial / Tribute"><span class="option-card__icon">🕊️</span><span class="option-card__label">Memorial / Tribute</span></button>
       <button class="option-card" data-step="1" data-value="🎄 Christmas / Holiday"><span class="option-card__icon">🎄</span><span class="option-card__label">Christmas / Holiday</span></button>
       <button class="option-card" data-step="1" data-value="✝️ Devotional / Church"><span class="option-card__icon">✝️</span><span class="option-card__label">Devotional / Church</span></button>
-      <button class="option-card" data-step="1" data-value="🎤 Business Jingle"><span class="option-card__icon">🎤</span><span class="option-card__label">Business Jingle</span></button>
       <button class="option-card" data-step="1" data-value="💝 Other"><span class="option-card__icon">💝</span><span class="option-card__label">Other</span></button>
     </div>
     <div class="other-input-wrap" id="otherOccasionWrap">
@@ -270,45 +288,85 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     </div>
   </div>
 
-  <!-- STEP 4: Details -->
+  <!-- STEP 4: Details (dynamic) -->
   <div class="step-panel" id="panel-4">
-    <h2 class="step-question">Tell us about your song</h2>
-    <p class="step-hint">The more you share, the more personal the song 💛</p>
-    <div class="notice">
-      <span>💳</span>
-      <span><strong>No payment upfront.</strong> We create the song first — you only pay after you hear it and love it.</span>
+    <h2 class="step-question" id="step4-title">Tell us about your song</h2>
+    <p class="step-hint" id="step4-hint">The more you share, the more personal the song 💛</p>
+    <div class="notice"><span>💳</span><span><strong>No payment upfront.</strong> We create first — you pay only after you hear it and love it.</span></div>
+
+    <!-- ── BUSINESS JINGLE ── -->
+    <div id="form-biz" style="display:none">
+      <div class="form-group"><label class="form-label" for="biz-yourname">Your Name *</label><input class="form-input" id="biz-yourname" type="text" placeholder="e.g. James Santos"></div>
+      <div class="form-group"><label class="form-label" for="biz-name">Business Name *</label><input class="form-input" id="biz-name" type="text" placeholder="e.g. Santos Bakery, Luz Salon, JM Trading"></div>
+      <div class="form-group">
+        <label class="form-label" for="biz-desc">What does your business do? *</label>
+        <textarea class="form-textarea" id="biz-desc" placeholder="Describe your products or services, who your customers are, and what makes you different from competitors…"></textarea>
+        <p class="form-hint">The more detail, the better we can capture your brand in music!</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="biz-history">Business story / history <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label>
+        <textarea class="form-textarea" id="biz-history" style="min-height:80px" placeholder="When did you start? What inspired you? Any milestones or proud moments?"></textarea>
+      </div>
+      <div class="form-group"><label class="form-label" for="biz-tagline">Tagline or slogan <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="biz-tagline" type="text" placeholder="e.g. 'Fresh everyday', 'Your beauty, our passion'"></div>
+      <div class="form-group">
+        <label class="form-label" for="biz-message">Key message for your customers *</label>
+        <textarea class="form-textarea" id="biz-message" style="min-height:80px" placeholder="What do you want customers to feel or remember after hearing your jingle? e.g. 'We're reliable and affordable' or 'We make you feel beautiful'"></textarea>
+        <p class="form-hint" style="font-size:13px;color:var(--brown);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;line-height:1.6">🎤 <strong>Be specific.</strong> The more detail you share about your brand, the more your jingle will sound like YOU and no one else.</p>
+      </div>
+      <div class="form-group"><label class="form-label" for="biz-email">Your Email Address *</label><input class="form-input" id="biz-email" type="email" placeholder="e.g. james@mybusiness.com"><p class="form-hint">We'll send your jingle here. We'll coordinate through Facebook Messenger. 💛</p></div>
+      <div class="form-group" id="biz-photos-group" style="display:none"><label class="form-label" for="biz-photos">📸 Logo / Brand Assets <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="biz-photos" type="text" placeholder="Paste a Google Drive link with your logo and brand materials"></div>
+      <div class="form-group"><label class="form-label" for="biz-notes">Special Notes <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><textarea class="form-textarea" id="biz-notes" style="min-height:80px" placeholder="Deadline, language (Filipino/English/mix), specific words to include…"></textarea></div>
     </div>
-    <div class="form-group">
-      <label class="form-label" for="f-name">Your Name *</label>
-      <input class="form-input" id="f-name" type="text" placeholder="e.g. Maria Santos">
+
+    <!-- ── WEDDING ── -->
+    <div id="form-wedding" style="display:none">
+      <div class="form-group"><label class="form-label" for="wed-yourname">Your Name *</label><input class="form-input" id="wed-yourname" type="text" placeholder="e.g. Maria Santos"></div>
+      <div class="form-group"><label class="form-label" for="wed-bride">Bride's Full Name *</label><input class="form-input" id="wed-bride" type="text" placeholder="e.g. Maria Angeles Santos"></div>
+      <div class="form-group"><label class="form-label" for="wed-groom">Groom's Full Name *</label><input class="form-input" id="wed-groom" type="text" placeholder="e.g. Roberto dela Cruz"></div>
+      <div class="form-group"><label class="form-label" for="wed-date">Wedding Date <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="wed-date" type="text" placeholder="e.g. December 15, 2026 or ASAP"></div>
+      <div class="form-group">
+        <label class="form-label" for="wed-story">How did you meet? Tell us your love story *</label>
+        <textarea class="form-textarea" id="wed-story" placeholder="Where did you first meet? What made you fall in love? Funny or sweet memories? The more you share, the more the song will sound like YOU."></textarea>
+        <p class="form-hint" style="font-size:13px;color:var(--brown);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;line-height:1.6">💍 <strong>Be specific.</strong> Real details — nicknames, favourite places, inside jokes — are what make a wedding song truly unforgettable.</p>
+      </div>
+      <div class="form-group"><label class="form-label" for="wed-special">What makes your love special? *</label><textarea class="form-textarea" id="wed-special" style="min-height:80px" placeholder="What do you love most about each other? What does your partner mean to you?"></textarea></div>
+      <div class="form-group"><label class="form-label" for="wed-phrases">Words, phrases, or vows to include <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="wed-phrases" type="text" placeholder="e.g. 'Forever', 'Ikaw lang', a favourite Bible verse…"></div>
+      <div class="form-group"><label class="form-label" for="wed-email">Your Email Address *</label><input class="form-input" id="wed-email" type="email" placeholder="e.g. maria@gmail.com"><p class="form-hint">We'll send the finished song here. We'll coordinate through Facebook Messenger. 💛</p></div>
+      <div class="form-group" id="wed-photos-group" style="display:none"><label class="form-label" for="wed-photos">📸 Couple Photos / Clips <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="wed-photos" type="text" placeholder="Paste a Google Drive link, or send later via Messenger / Email"></div>
+      <div class="form-group"><label class="form-label" for="wed-notes">Special Notes <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><textarea class="form-textarea" id="wed-notes" style="min-height:80px" placeholder="Language preference, specific instrument, deadline…"></textarea></div>
     </div>
-    <div class="form-group">
-      <label class="form-label" for="f-recipient">Who is the song for? *</label>
-      <input class="form-input" id="f-recipient" type="text" placeholder="e.g. My dad Roberto, or My best friend Ana">
+
+    <!-- ── BIRTHDAY / DEBUT ── -->
+    <div id="form-birthday" style="display:none">
+      <div class="form-group"><label class="form-label" for="bday-yourname">Your Name *</label><input class="form-input" id="bday-yourname" type="text" placeholder="e.g. Ana dela Cruz"></div>
+      <div class="form-group"><label class="form-label" for="bday-celebrant">Celebrant's Name *</label><input class="form-input" id="bday-celebrant" type="text" placeholder="e.g. Lola Caring, Papa Roberto, my best friend Ana"></div>
+      <div class="form-group"><label class="form-label" for="bday-milestone">Milestone <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="bday-milestone" type="text" placeholder="e.g. Turning 18 (Debut), 50th Birthday, 7th Birthday"></div>
+      <div class="form-group"><label class="form-label" for="bday-relationship">Your relationship to them *</label><input class="form-input" id="bday-relationship" type="text" placeholder="e.g. I'm their daughter, We've been best friends for 10 years"></div>
+      <div class="form-group">
+        <label class="form-label" for="bday-story">Tell us about them *</label>
+        <textarea class="form-textarea" id="bday-story" placeholder="Personality, hobbies, funny stories, sacrifices they made, what makes them one-of-a-kind. The more specific, the more personal the song!"></textarea>
+        <p class="form-hint" style="font-size:13px;color:var(--brown);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;line-height:1.6">💛 <strong>Please be as specific as possible.</strong> Vague details (e.g. "she's kind") may delay your order. Real memories and names make the lyrics truly unforgettable.</p>
+      </div>
+      <div class="form-group"><label class="form-label" for="bday-phrases">Special phrases, words, or inside jokes <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="bday-phrases" type="text" placeholder="e.g. 'Mahal na mahal kita', their favourite quote, a nickname"></div>
+      <div class="form-group"><label class="form-label" for="bday-email">Your Email Address *</label><input class="form-input" id="bday-email" type="email" placeholder="e.g. ana@gmail.com"><p class="form-hint">We'll send the finished song here. We'll follow up through Facebook Messenger. 💛</p></div>
+      <div class="form-group" id="bday-photos-group" style="display:none"><label class="form-label" for="bday-photos">📸 Photos / Video Clips <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="bday-photos" type="text" placeholder="Paste a Google Drive link, or send later via Messenger / Email"></div>
+      <div class="form-group"><label class="form-label" for="bday-notes">Special Notes <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><textarea class="form-textarea" id="bday-notes" style="min-height:80px" placeholder="Language preference, deadline, specific words to include…"></textarea></div>
     </div>
-    <div class="form-group">
-      <label class="form-label" for="f-story">Tell us their story *</label>
-      <textarea class="form-textarea" id="f-story" placeholder="Example: 'My dad Roberto worked 3 jobs to put us through school. He loves fishing on weekends. His favourite phrase is "Kaya natin ito." He's turning 60 and has never had anything made just for him.' — The more specific, the more meaningful the lyrics!"></textarea>
-      <p class="form-hint" style="font-size:13px;color:var(--brown);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;line-height:1.6">💛 <strong>Please be as specific as possible.</strong> Our lyricists craft every line around real details — names, memories, inside jokes, favourite phrases. Vague submissions (e.g. "she's a great person") may cause delays while we follow up for more information. The richer your story, the more beautiful the song.</p>
+
+    <!-- ── GENERAL (all other occasions) ── -->
+    <div id="form-general" style="display:none">
+      <div class="form-group"><label class="form-label" for="gen-yourname">Your Name *</label><input class="form-input" id="gen-yourname" type="text" placeholder="e.g. Maria Santos"></div>
+      <div class="form-group"><label class="form-label" for="gen-recipient">Who is the song for? *</label><input class="form-input" id="gen-recipient" type="text" placeholder="e.g. My dad Roberto, or My best friend Ana"></div>
+      <div class="form-group">
+        <label class="form-label" for="gen-story">Tell us their story *</label>
+        <textarea class="form-textarea" id="gen-story" placeholder="Example: 'My dad Roberto worked 3 jobs to put us through school. He loves fishing on weekends. His favourite phrase is &quot;Kaya natin ito.&quot; He's turning 60 and has never had anything made just for him.' — The more specific, the more meaningful the lyrics!"></textarea>
+        <p class="form-hint" style="font-size:13px;color:var(--brown);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;line-height:1.6">💛 <strong>Please be as specific as possible.</strong> Our lyricists craft every line around real details — names, memories, inside jokes, favourite phrases. Vague submissions may cause delays. The richer your story, the more beautiful the song.</p>
+      </div>
+      <div class="form-group"><label class="form-label" for="gen-email">Your Email Address *</label><input class="form-input" id="gen-email" type="email" placeholder="e.g. maria@gmail.com"><p class="form-hint">We'll send your finished song here. We'll follow up through Facebook Messenger. 💛</p></div>
+      <div class="form-group" id="gen-photos-group" style="display:none"><label class="form-label" for="gen-photos">📸 Photos / Video Files <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><input class="form-input" id="gen-photos" type="text" placeholder="Paste a Google Drive link, or send via Messenger / Email after ordering"></div>
+      <div class="form-group"><label class="form-label" for="gen-notes">Special Notes <span style="font-weight:400;font-size:11px;text-transform:none;letter-spacing:0">(optional)</span></label><textarea class="form-textarea" id="gen-notes" style="min-height:80px" placeholder="Language preference, deadline, specific words or phrases to include…"></textarea></div>
     </div>
-    <div class="form-group">
-      <label class="form-label" for="f-email">Your Email Address *</label>
-      <input class="form-input" id="f-email" type="email" placeholder="e.g. maria@gmail.com">
-      <p class="form-hint">We'll send your finished song file to this address. We'll follow up with you through Facebook Messenger. 💛</p>
-    </div>
-    <!-- Photo/video files — shown only for Slideshow or Cinematic packages -->
-    <div class="form-group" id="f-photos-group" style="display:none">
-      <label class="form-label" for="f-photos">
-        📸 Photos / Video Files
-        <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(optional — you can send later)</span>
-      </label>
-      <input class="form-input" id="f-photos" type="text" placeholder="Paste a Google Drive link, or type 'Will send via email / Messenger'">
-      <p class="form-hint">Share a Google Drive folder link with your photos/clips, or simply send them to <strong>lessizmore.ph@gmail.com</strong> after ordering. You can also skip this and send later — no worries! 😊</p>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="f-notes">Special Notes <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(optional)</span></label>
-      <textarea class="form-textarea" id="f-notes" style="min-height:80px" placeholder="Any specific requests? Language preference, deadline, words to include… Type N/A if none."></textarea>
-    </div>
+
     <div class="step-nav">
       <button class="btn-back" onclick="goToStep(3)">← Back</button>
       <button class="btn-next" id="next-4" onclick="showSummary()" disabled>Review Order →</button>
@@ -401,9 +459,12 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
       this.classList.add('selected');
       answers.package = this.dataset.value;
       document.getElementById('next-3').disabled = false;
-      // Show photo field for video packages
+      // Show photo field for video packages in whichever form variant is active
       var needsPhotos = answers.package.indexOf('Slideshow') !== -1 || answers.package.indexOf('Cinematic') !== -1;
-      document.getElementById('f-photos-group').style.display = needsPhotos ? 'block' : 'none';
+      ['biz','wed','bday','gen'].forEach(function(p) {
+        var el = document.getElementById(p + '-photos-group');
+        if (el) el.style.display = needsPhotos ? 'block' : 'none';
+      });
     });
   });
 
@@ -442,36 +503,113 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     goToStep(2);
   });
   document.getElementById('next-2').addEventListener('click', function () { goToStep(3); });
-  document.getElementById('next-3').addEventListener('click', function () { goToStep(4); });
+  document.getElementById('next-3').addEventListener('click', function () { goToStep(4); showFormVariant(); });
 
-  /* ── Form validation ── */
-  function checkFormValidity() {
-    var name      = document.getElementById('f-name').value.trim();
-    var recipient = document.getElementById('f-recipient').value.trim();
-    var story     = document.getElementById('f-story').value.trim();
-    var email     = document.getElementById('f-email').value.trim();
-    document.getElementById('next-4').disabled = !(name && recipient && story && email);
+  /* ── Helper ── */
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  /* ── Determine form type from selected occasion ── */
+  function getFormType() {
+    var occ = (answers.occasion || '').toLowerCase();
+    if (occ.indexOf('business') !== -1 || occ.indexOf('jingle') !== -1) return 'biz';
+    if (occ.indexOf('wedding') !== -1 || occ.indexOf('anniversary') !== -1) return 'wedding';
+    if (occ.indexOf('birthday') !== -1 || occ.indexOf('debut') !== -1) return 'birthday';
+    return 'general';
   }
-  ['f-name','f-recipient','f-story','f-email'].forEach(function (id) {
-    document.getElementById(id).addEventListener('input', checkFormValidity);
+
+  /* ── Show the correct form variant for Step 4 ── */
+  function showFormVariant() {
+    var type = getFormType();
+    var formMap = { biz: 'form-biz', wedding: 'form-wedding', birthday: 'form-birthday', general: 'form-general' };
+    var titles  = { biz: 'Tell us about your business', wedding: 'Tell us about the couple', birthday: 'Tell us about the celebrant', general: 'Tell us about your song' };
+    var hints   = { biz: 'The more details you share, the better we can capture your brand 🎤', wedding: 'The more you share, the more personal the song 💍', birthday: 'The richer your story, the more meaningful the lyrics 🎂', general: 'The more you share, the more personal the song 💛' };
+    Object.keys(formMap).forEach(function(k) {
+      document.getElementById(formMap[k]).style.display = (k === type) ? 'block' : 'none';
+    });
+    document.getElementById('step4-title').textContent = titles[type];
+    document.getElementById('step4-hint').textContent  = hints[type];
+    var needsPhotos = (answers.package || '').indexOf('Slideshow') !== -1 || (answers.package || '').indexOf('Cinematic') !== -1;
+    ['biz','wed','bday','gen'].forEach(function(p) {
+      var el = document.getElementById(p + '-photos-group');
+      if (el) el.style.display = needsPhotos ? 'block' : 'none';
+    });
+    checkFormValidity();
+  }
+
+  /* ── Form validation (dynamic) ── */
+  function checkFormValidity() {
+    var type  = getFormType();
+    var valid = false;
+    if (type === 'biz') {
+      valid = !!(val('biz-yourname') && val('biz-name') && val('biz-desc') && val('biz-message') && val('biz-email'));
+    } else if (type === 'wedding') {
+      valid = !!(val('wed-yourname') && val('wed-bride') && val('wed-groom') && val('wed-story') && val('wed-special') && val('wed-email'));
+    } else if (type === 'birthday') {
+      valid = !!(val('bday-yourname') && val('bday-celebrant') && val('bday-relationship') && val('bday-story') && val('bday-email'));
+    } else {
+      valid = !!(val('gen-yourname') && val('gen-recipient') && val('gen-story') && val('gen-email'));
+    }
+    document.getElementById('next-4').disabled = !valid;
+  }
+  // Attach listeners to all required fields across all form variants
+  ['biz-yourname','biz-name','biz-desc','biz-message','biz-email',
+   'wed-yourname','wed-bride','wed-groom','wed-story','wed-special','wed-email',
+   'bday-yourname','bday-celebrant','bday-relationship','bday-story','bday-email',
+   'gen-yourname','gen-recipient','gen-story','gen-email'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', checkFormValidity);
   });
 
-  /* ── Summary ── */
+  /* ── Summary (collects from whichever form variant is active) ── */
   window.showSummary = function () {
-    answers.name      = document.getElementById('f-name').value.trim();
-    answers.recipient = document.getElementById('f-recipient').value.trim();
-    answers.story     = document.getElementById('f-story').value.trim();
-    answers.email     = document.getElementById('f-email').value.trim();
-    answers.notes     = document.getElementById('f-notes').value.trim() || 'N/A';
-    answers.photos    = document.getElementById('f-photos').value.trim() || '';
-    if (!answers.name || !answers.recipient || !answers.story || !answers.email) return;
+    var type = getFormType();
+    if (type === 'biz') {
+      answers.name      = val('biz-yourname');
+      answers.recipient = val('biz-name');
+      answers.email     = val('biz-email');
+      answers.notes     = val('biz-notes') || 'N/A';
+      answers.photos    = val('biz-photos');
+      answers.story     = 'Business: '      + val('biz-name')    +
+                          '\nWhat we do: '  + val('biz-desc')    +
+                          (val('biz-history') ? '\nHistory: '    + val('biz-history') : '') +
+                          (val('biz-tagline') ? '\nTagline: '    + val('biz-tagline') : '') +
+                          '\nKey message: ' + val('biz-message');
+    } else if (type === 'wedding') {
+      answers.name      = val('wed-yourname');
+      answers.recipient = val('wed-bride') + ' & ' + val('wed-groom');
+      answers.email     = val('wed-email');
+      answers.notes     = val('wed-notes') || 'N/A';
+      answers.photos    = val('wed-photos');
+      answers.story     = 'How they met: ' + val('wed-story') +
+                          '\nWhat makes it special: ' + val('wed-special') +
+                          (val('wed-date')    ? '\nWedding date: '         + val('wed-date')    : '') +
+                          (val('wed-phrases') ? '\nWords/phrases to use: ' + val('wed-phrases') : '');
+    } else if (type === 'birthday') {
+      answers.name      = val('bday-yourname');
+      answers.recipient = val('bday-celebrant');
+      answers.email     = val('bday-email');
+      answers.notes     = val('bday-notes') || 'N/A';
+      answers.photos    = val('bday-photos');
+      answers.story     = 'Relationship: '    + val('bday-relationship') +
+                          '\nStory: '          + val('bday-story') +
+                          (val('bday-milestone') ? '\nMilestone: '              + val('bday-milestone') : '') +
+                          (val('bday-phrases')   ? '\nPhrases/words to use: '   + val('bday-phrases')   : '');
+    } else {
+      answers.name      = val('gen-yourname');
+      answers.recipient = val('gen-recipient');
+      answers.story     = val('gen-story');
+      answers.email     = val('gen-email');
+      answers.notes     = val('gen-notes') || 'N/A';
+      answers.photos    = val('gen-photos');
+    }
+    if (!answers.name || !answers.email) return;
 
     var rows = [
       ['🎉 Occasion',  answers.occasion],
       ['🎵 Style',     answers.style],
       ['📦 Package',   answers.package],
       ['👤 For',       answers.recipient],
-      ['📖 Story',     answers.story.length > 140 ? answers.story.slice(0,140) + '…' : answers.story],
+      ['📖 Story',     answers.story.length > 180 ? answers.story.slice(0,180) + '…' : answers.story],
       ['✉️ Email',     answers.email],
       ['📝 Notes',     answers.notes],
       ['🙍 Your Name', answers.name],
