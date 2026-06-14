@@ -323,9 +323,9 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes floatNote {
   0%   { opacity: 0;   transform: translateY(0) rotate(var(--rot)); }
-  10%  { opacity: .15; }
-  85%  { opacity: .08; }
-  100% { opacity: 0;   transform: translateY(-120px) rotate(calc(var(--rot) + 25deg)); }
+  10%  { opacity: .55; }
+  80%  { opacity: .35; }
+  100% { opacity: 0;   transform: translateY(-140px) rotate(calc(var(--rot) + 30deg)); }
 }
 .hero::before {
   content: '';
@@ -1303,13 +1303,13 @@ footer {
   if (!reducedMotion) {
     var notesEl = qs('.notes-bg');
     if (notesEl) {
-      var chars = ['♪','♫','♬','♩','🎵','🎶'];
-      for (var i = 0; i < 20; i++) {
+      var chars = ['♪','♫','♬','♩','♪','♫','♬'];
+      for (var i = 0; i < 30; i++) {
         var n = document.createElement('span');
         n.className = 'note';
         n.setAttribute('aria-hidden', 'true');
         n.textContent = chars[i % chars.length];
-        var sz = (13 + Math.random() * 17) + 'px';
+        var sz = (18 + Math.random() * 24) + 'px';
         n.style.cssText =
           'left:' + (4 + Math.random() * 92) + '%;' +
           'top:' + (8 + Math.random() * 82) + '%;' +
@@ -1511,11 +1511,11 @@ footer {
 /* Shared positioning for animated sections */
 #how-it-works, #pricing, .occ-section, .testi-section, .about-section { position: relative; overflow: hidden; }
 
-/* How It Works — scrolling faint music staff lines */
+/* How It Works — scrolling music staff lines */
 #how-it-works::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 42px, rgba(184,137,42,.045) 42px, rgba(184,137,42,.045) 43px);
+    repeating-linear-gradient(0deg, transparent, transparent 42px, rgba(184,137,42,.16) 42px, rgba(184,137,42,.16) 43px);
   animation: staffScroll 28s linear infinite;
 }
 @keyframes staffScroll { to { background-position: 0 86px; } }
@@ -1523,54 +1523,54 @@ footer {
 /* Occasions — shimmer pulse behind cards */
 .occ-section::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(184,137,42,.07) 0%, transparent 65%);
+  background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(184,137,42,.22) 0%, transparent 65%);
   animation: occShimmer 8s ease-in-out infinite alternate;
 }
-@keyframes occShimmer { from { opacity: .35; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes occShimmer { from { opacity: .55; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
 
 /* Sample Songs (dark) — gold orbs drifting in the dark */
 .orb {
   position: absolute; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(212,168,83,.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(212,168,83,.45) 0%, transparent 70%);
   animation: orbDrift var(--odur) ease-in-out var(--odel) infinite alternate;
 }
 @keyframes orbDrift {
   from { transform: translate(0,0) scale(1); opacity: var(--oopa); }
-  to   { transform: translate(var(--odx),var(--ody)) scale(var(--osc)); opacity: calc(var(--oopa) * .5); }
+  to   { transform: translate(var(--odx),var(--ody)) scale(var(--osc)); opacity: calc(var(--oopa) * .6); }
 }
 
 /* Pricing — slow aurora mesh */
 #pricing::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(ellipse 55% 65% at 8% 25%, rgba(184,137,42,.07) 0%, transparent 55%),
-    radial-gradient(ellipse 45% 55% at 92% 80%, rgba(212,168,83,.055) 0%, transparent 50%),
-    radial-gradient(ellipse 40% 50% at 50% 105%, rgba(184,137,42,.06) 0%, transparent 48%);
+    radial-gradient(ellipse 55% 65% at 8% 25%, rgba(184,137,42,.2) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 55% at 92% 80%, rgba(212,168,83,.16) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 50% at 50% 105%, rgba(184,137,42,.18) 0%, transparent 48%);
   animation: pricingAurora 10s ease-in-out infinite alternate;
 }
-@keyframes pricingAurora { from { opacity: .5; transform: scale(1); } to { opacity: 1; transform: scale(1.07); } }
+@keyframes pricingAurora { from { opacity: .65; transform: scale(1); } to { opacity: 1; transform: scale(1.07); } }
 
 /* Testimonials — gentle radial pulse */
 .testi-section::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(184,137,42,.055) 0%, transparent 60%);
+  background: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(184,137,42,.18) 0%, transparent 60%);
   animation: testiGlow 7s ease-in-out infinite alternate;
 }
-@keyframes testiGlow { from { opacity: .3; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes testiGlow { from { opacity: .55; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
 
 /* About — soft diagonal gradient drift */
 .about-section::before {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(ellipse 60% 70% at 90% 20%, rgba(184,137,42,.06) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(212,168,83,.045) 0%, transparent 50%);
+    radial-gradient(ellipse 60% 70% at 90% 20%, rgba(184,137,42,.18) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(212,168,83,.15) 0%, transparent 50%);
   animation: aboutDrift 11s ease-in-out infinite alternate;
 }
-@keyframes aboutDrift { from { opacity: .5; transform: translate(0,0); } to { opacity: 1; transform: translate(12px,-8px); } }
+@keyframes aboutDrift { from { opacity: .65; transform: translate(0,0); } to { opacity: 1; transform: translate(12px,-8px); } }
 
 /* CTA banner — bring existing radials to life */
 .cta-section::before { animation: ctaAurora 9s ease-in-out infinite alternate; }
-@keyframes ctaAurora { from { opacity: .55; transform: scale(1); } to { opacity: 1; transform: scale(1.12); } }
+@keyframes ctaAurora { from { opacity: .7; transform: scale(1); } to { opacity: 1; transform: scale(1.12); } }
 
 /* Ensure section content stays above animation layers */
 #how-it-works .wrap, .occ-section .wrap, #pricing .wrap,
