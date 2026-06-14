@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Your Personalized Song | Less Is More Gifts</title>
+<meta name="description" content="Order a custom personalized song in just 4 steps. No payment upfront. Less Is More Gifts Philippines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F8F3EC; --cream-deep: #EFE8DA; --white: #FFFDF9;
+  --brown-deep: #2C1810; --brown: #5C3D2E; --brown-mid: #8B6355;
+  --gold: #B8892A; --gold-light: #D4A853; --gold-pale: #F0DEB8;
+  --shadow: rgba(44,24,16,.12);
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --script:  'Pinyon Script', cursive;
+  --body:    'Nunito', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--brown-deep); font-family: var(--body); font-size: 16px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+/* ── NAV ── */
+.order-nav { background: var(--white); border-bottom: 1px solid var(--gold-pale); padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px var(--shadow); }
+.order-nav__logo img { height: 72px; width: auto; }
+.order-nav__back { font-size: 13px; font-weight: 700; color: var(--brown-mid); text-decoration: none; letter-spacing: .05em; display: flex; align-items: center; gap: 6px; transition: color .2s; }
+.order-nav__back:hover { color: var(--gold); }
+
+/* ── MAIN ── */
+.order-main { max-width: 700px; margin: 0 auto; padding: 44px 24px 80px; }
+
+/* ── HEADER ── */
+.order-header { text-align: center; margin-bottom: 44px; }
+.order-header__script { font-family: var(--script); font-size: 30px; color: var(--gold); margin-bottom: 6px; }
+.order-header__title { font-family: var(--display); font-size: clamp(26px, 5vw, 40px); font-weight: 600; color: var(--brown-deep); line-height: 1.1; }
+.order-header__sub { margin-top: 10px; color: var(--brown-mid); font-size: 15px; }
+
+/* ── PROGRESS ── */
+.progress { display: flex; align-items: flex-start; justify-content: center; margin-bottom: 48px; }
+.progress__step { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.progress__dot { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold-pale); background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--brown-mid); transition: all .35s; position: relative; z-index: 1; }
+.progress__step.active .progress__dot { background: var(--gold); border-color: var(--gold); color: var(--white); box-shadow: 0 0 0 5px rgba(184,137,42,.15); }
+.progress__step.done .progress__dot { background: var(--gold); border-color: var(--gold); color: var(--white); }
+.progress__label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brown-mid); white-space: nowrap; }
+.progress__step.active .progress__label { color: var(--gold); }
+.progress__step.done .progress__label { color: var(--gold-light); }
+.progress__line { flex: 1; height: 2px; background: var(--gold-pale); margin-bottom: 24px; min-width: 28px; max-width: 72px; transition: background .35s; }
+.progress__line.done { background: var(--gold); }
+
+/* ── STEP PANELS ── */
+.step-panel { display: none; }
+.step-panel.active { display: block; animation: stepIn .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes stepIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+
+.step-question { font-family: var(--display); font-size: clamp(22px, 4vw, 34px); font-weight: 600; color: var(--brown-deep); margin-bottom: 6px; text-align: center; }
+.step-hint { text-align: center; color: var(--brown-mid); font-size: 14px; margin-bottom: 30px; }
+
+/* ── OPTION GRID ── */
+.option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+@media (max-width: 480px) { .option-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.option-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 12px; background: var(--white); border: 2px solid var(--gold-pale); border-radius: 14px; cursor: pointer; transition: all .2s; font-family: var(--body); color: var(--brown-deep); text-align: center; }
+.option-card:hover { border-color: var(--gold); background: #FDF8F0; transform: translateY(-3px); box-shadow: 0 8px 22px rgba(184,137,42,.13); }
+.option-card.selected { border-color: var(--gold); background: var(--gold); color: var(--white); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(184,137,42,.32); }
+.option-card__icon { font-size: 30px; }
+.option-card__label { font-size: 13px; font-weight: 700; line-height: 1.3; }
+
+/* Other input */
+.other-input-wrap { display: none; margin-top: 4px; margin-bottom: 20px; }
+.other-input-wrap.show { display: block; animation: stepIn .25s ease; }
+.other-input-wrap input { width: 100%; padding: 14px 18px; border: 2px solid var(--gold); border-radius: 10px; font-family: var(--body); font-size: 15px; background: var(--white); color: var(--brown-deep); outline: none; transition: box-shadow .2s; }
+.other-input-wrap input:focus { box-shadow: 0 0 0 3px rgba(184,137,42,.15); }
+
+/* ── PACKAGE GRID ── */
+.package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+@media (max-width: 560px) { .package-grid { grid-template-columns: 1fr; } }
+
+.pkg-card { background: var(--white); border: 2px solid var(--gold-pale); border-radius: 16px; padding: 28px 18px 22px; cursor: pointer; transition: all .25s; text-align: center; position: relative; }
+.pkg-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(184,137,42,.16); }
+.pkg-card.featured { border-color: var(--gold); }
+.pkg-card.selected { background: var(--gold); color: var(--white); border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 10px 32px rgba(184,137,42,.35); }
+.pkg-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--white); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 14px; border-radius: 20px; white-space: nowrap; }
+.pkg-card.selected .pkg-badge { background: var(--white); color: var(--gold); }
+.pkg-icon { font-size: 32px; margin-bottom: 10px; }
+.pkg-name { font-family: var(--display); font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.pkg-price { font-size: 30px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+.pkg-card.selected .pkg-price { color: var(--white); }
+.pkg-desc { font-size: 12px; color: var(--brown-mid); line-height: 1.6; }
+.pkg-card.selected .pkg-desc { color: rgba(255,255,255,.8); }
+
+/* ── FORM ── */
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brown-mid); margin-bottom: 8px; }
+.form-input, .form-textarea { width: 100%; padding: 14px 18px; border: 2px solid var(--gold-pale); border-radius: 10px; font-family: var(--body); font-size: 15px; background: var(--white); color: var(--brown-deep); outline: none; transition: border-color .2s, box-shadow .2s; }
+.form-input:focus, .form-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,137,42,.12); }
+.form-textarea { resize: vertical; min-height: 120px; }
+.form-hint { font-size: 12px; color: var(--brown-mid); margin-top: 5px; }
+
+/* ── NOTICE ── */
+.notice { background: linear-gradient(135deg,#FDF8F0,#F8F3EC); border: 1.5px solid var(--gold-pale); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 28px; font-size: 14px; color: var(--brown); }
+.notice span:first-child { font-size: 22px; flex-shrink: 0; }
+
+/* ── BUTTONS ── */
+.step-nav { display: flex; gap: 12px; margin-top: 12px; }
+.btn-back { padding: 14px 26px; border: 2px solid var(--gold-pale); border-radius: 50px; background: transparent; color: var(--brown-mid); font-family: var(--body); font-size: 15px; font-weight: 700; cursor: pointer; transition: all .2s; flex-shrink: 0; }
+.btn-back:hover { border-color: var(--gold); color: var(--gold); }
+.btn-next { flex: 1; padding: 16px 32px; background: var(--gold); color: var(--white); border: none; border-radius: 50px; font-family: var(--body); font-size: 16px; font-weight: 800; cursor: pointer; transition: all .2s; box-shadow: 0 4px 20px rgba(184,137,42,.32); }
+.btn-next:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(184,137,42,.38); }
+.btn-next:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── SUMMARY ── */
+.summary-card { background: var(--white); border: 2px solid var(--gold-pale); border-radius: 16px; padding: 6px 24px; margin-bottom: 24px; }
+.summary-row { display: flex; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--gold-pale); font-size: 15px; }
+.summary-row:last-child { border-bottom: none; }
+.summary-label { font-weight: 700; color: var(--brown-mid); min-width: 100px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; flex-shrink: 0; }
+.summary-value { color: var(--brown-deep); flex: 1; word-break: break-word; }
+
+/* ── SUCCESS ── */
+.success-screen { text-align: center; padding: 48px 20px; }
+.success-icon { font-size: 72px; margin-bottom: 20px; }
+.success-title { font-family: var(--display); font-size: clamp(30px,5vw,44px); font-weight: 600; color: var(--brown-deep); margin-bottom: 14px; }
+.success-sub { color: var(--brown-mid); font-size: 16px; max-width: 44ch; margin: 0 auto 32px; line-height: 1.75; }
+.success-btn { display: inline-block; padding: 16px 40px; background: var(--gold); color: var(--white); border-radius: 50px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 4px 20px rgba(184,137,42,.32); transition: all .2s; }
+.success-btn:hover { background: var(--brown); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+.order-footer { text-align: center; padding: 24px; font-size: 12px; color: var(--brown-mid); border-top: 1px solid var(--gold-pale); margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="order-nav">
+  <a href="index.html" class="order-nav__logo" aria-label="Less Is More Gifts — Home">
+    <img src="assets/images/logo-banner.png" alt="Less Is More Gifts">
+  </a>
+  <a href="index.html" class="order-nav__back">← Back to site</a>
+</nav>
+
+<main class="order-main">
+
+  <!-- Header -->
+  <div class="order-header">
+    <p class="order-header__script">Let's create your song</p>
+    <h1 class="order-header__title">Order Your Personalized Song</h1>
+    <p class="order-header__sub">4 quick steps &nbsp;·&nbsp; No payment upfront 💛</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress">
+    <div class="progress__step active" id="prog-1">
+      <div class="progress__dot">1</div>
+      <div class="progress__label">Occasion</div>
+    </div>
+    <div class="progress__line" id="line-1"></div>
+    <div class="progress__step" id="prog-2">
+      <div class="progress__dot">2</div>
+      <div class="progress__label">Style</div>
+    </div>
+    <div class="progress__line" id="line-2"></div>
+    <div class="progress__step" id="prog-3">
+      <div class="progress__dot">3</div>
+      <div class="progress__label">Package</div>
+    </div>
+    <div class="progress__line" id="line-3"></div>
+    <div class="progress__step" id="prog-4">
+      <div class="progress__dot">4</div>
+      <div class="progress__label">Details</div>
+    </div>
+  </div>
+
+  <!-- STEP 1: Occasion -->
+  <div class="step-panel active" id="panel-1">
+    <h2 class="step-question">What's the occasion?</h2>
+    <p class="step-hint">Tap to select — we'll move to the next step automatically</p>
+    <div class="option-grid">
+      <button class="option-card" data-step="1" data-value="🎂 Birthday"><span class="option-card__icon">🎂</span><span class="option-card__label">Birthday</span></button>
+      <button class="option-card" data-step="1" data-value="💍 Anniversary"><span class="option-card__icon">💍</span><span class="option-card__label">Anniversary</span></button>
+      <button class="option-card" data-step="1" data-value="💒 Wedding"><span class="option-card__icon">💒</span><span class="option-card__label">Wedding</span></button>
+      <button class="option-card" data-step="1" data-value="👨 Father's Day"><span class="option-card__icon">👨</span><span class="option-card__label">Father's Day</span></button>
+      <button class="option-card" data-step="1" data-value="💐 Mother's Day"><span class="option-card__icon">💐</span><span class="option-card__label">Mother's Day</span></button>
+      <button class="option-card" data-step="1" data-value="🎓 Graduation"><span class="option-card__icon">🎓</span><span class="option-card__label">Graduation</span></button>
+      <button class="option-card" data-step="1" data-value="✝️ Devotional"><span class="option-card__icon">✝️</span><span class="option-card__label">Devotional</span></button>
+      <button class="option-card" data-step="1" data-value="🎤 Business Jingle"><span class="option-card__icon">🎤</span><span class="option-card__label">Business Jingle</span></button>
+      <button class="option-card" data-step="1" data-value="💝 Other"><span class="option-card__icon">💝</span><span class="option-card__label">Other</span></button>
+    </div>
+    <div class="other-input-wrap" id="otherOccasionWrap">
+      <input type="text" id="otherOccasionInput" placeholder="Describe the occasion (e.g. Debut, Retirement, Baptism…)">
+    </div>
+    <div class="step-nav">
+      <button class="btn-next" id="next-1" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Style -->
+  <div class="step-panel" id="panel-2">
+    <h2 class="step-question">What music style fits best?</h2>
+    <p class="step-hint">Don't worry — we'll make it sound amazing either way</p>
+    <div class="option-grid">
+      <button class="option-card" data-step="2" data-value="🎵 Pop / OPM"><span class="option-card__icon">🎵</span><span class="option-card__label">Pop / OPM</span></button>
+      <button class="option-card" data-step="2" data-value="🙏 Worship / Devotional"><span class="option-card__icon">🙏</span><span class="option-card__label">Worship / Devotional</span></button>
+      <button class="option-card" data-step="2" data-value="🎸 Acoustic / Folk"><span class="option-card__icon">🎸</span><span class="option-card__label">Acoustic / Folk</span></button>
+      <button class="option-card" data-step="2" data-value="💃 Upbeat / Celebratory"><span class="option-card__icon">💃</span><span class="option-card__label">Upbeat / Celebratory</span></button>
+      <button class="option-card" data-step="2" data-value="🎤 R&amp;B / Soul"><span class="option-card__icon">🎤</span><span class="option-card__label">R&amp;B / Soul</span></button>
+      <button class="option-card" data-step="2" data-value="🎼 Classical / Ballad"><span class="option-card__icon">🎼</span><span class="option-card__label">Classical / Ballad</span></button>
+      <button class="option-card" data-step="2" data-value="🤷 Surprise me!"><span class="option-card__icon">🤷</span><span class="option-card__label">Surprise me!</span></button>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goToStep(1)">← Back</button>
+      <button class="btn-next" id="next-2" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Package -->
+  <div class="step-panel" id="panel-3">
+    <h2 class="step-question">Choose your package</h2>
+    <p class="step-hint">No payment now — we confirm everything with you first</p>
+    <div class="package-grid">
+      <div class="pkg-card featured" data-step="3" data-value="🌟 Bundle — ₱199">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-icon">🌟</div>
+        <div class="pkg-name">Bundle</div>
+        <div class="pkg-price">₱199</div>
+        <div class="pkg-desc">2 original songs · MP3 delivery · Within 24 hours · 2 free revisions each</div>
+      </div>
+      <div class="pkg-card" data-step="3" data-value="🎬 Slideshow Video — ₱299">
+        <div class="pkg-icon">🎬</div>
+        <div class="pkg-name">Slideshow Video</div>
+        <div class="pkg-price">₱299</div>
+        <div class="pkg-desc">1 song + Ken Burns photo slideshow · Smooth cinematic zoom effects · MP4 delivery</div>
+      </div>
+      <div class="pkg-card" data-step="3" data-value="🎥 Cinematic — ₱1,999">
+        <div class="pkg-icon">🎥</div>
+        <div class="pkg-name">Cinematic</div>
+        <div class="pkg-price">₱1,999</div>
+        <div class="pkg-desc">Full music video · Moving footage · Full cinematic production · Premium delivery</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goToStep(2)">← Back</button>
+      <button class="btn-next" id="next-3" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Details -->
+  <div class="step-panel" id="panel-4">
+    <h2 class="step-question">Tell us about your song</h2>
+    <p class="step-hint">The more you share, the more personal the song 💛</p>
+    <div class="notice">
+      <span>💳</span>
+      <span><strong>No payment upfront.</strong> We create the song first — you only pay after you hear it and love it.</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-name">Your Name *</label>
+      <input class="form-input" id="f-name" type="text" placeholder="e.g. Maria Santos">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-recipient">Who is the song for? *</label>
+      <input class="form-input" id="f-recipient" type="text" placeholder="e.g. My dad Roberto, or My best friend Ana">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-story">Tell us their story *</label>
+      <textarea class="form-textarea" id="f-story" placeholder="Share memories, what makes them special, moments you want in the song, favourite words or phrases… the more detail, the better!"></textarea>
+      <p class="form-hint">Be as detailed as you like — this is what makes the song truly personal.</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-contact">Your Contact Number *</label>
+      <input class="form-input" id="f-contact" type="tel" placeholder="e.g. 09171234567">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-notes">Special Notes <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(optional)</span></label>
+      <textarea class="form-textarea" id="f-notes" style="min-height:80px" placeholder="Any specific requests? Language preference, deadline, words to include… Type N/A if none."></textarea>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goToStep(3)">← Back</button>
+      <button class="btn-next" id="next-4" onclick="showSummary()" disabled>Review Order →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: Summary -->
+  <div class="step-panel" id="panel-5">
+    <h2 class="step-question">Review Your Order</h2>
+    <p class="step-hint">Everything look good? Confirm and we'll get to work! 🎵</p>
+    <div class="summary-card" id="summaryCard"></div>
+    <div class="notice">
+      <span>💳</span>
+      <span><strong>No payment now.</strong> We'll send you the finished song — you pay only after you hear it and love it.</span>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goToStep(4)">← Edit</button>
+      <button class="btn-next" id="submitBtn" onclick="submitOrder()">✅ Confirm & Send Order</button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="step-panel" id="panel-success">
+    <div class="success-screen">
+      <div class="success-icon">🎵</div>
+      <h2 class="success-title">Order Received!</h2>
+      <p class="success-sub">Thank you! We'll reach out within 24 hours to confirm your details. Get excited — your story is about to become music. 💛</p>
+      <a href="index.html" class="success-btn">← Back to Less Is More Gifts</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="order-footer">
+  © 2026 Less Is More Personalized Gifts · Philippines &nbsp;·&nbsp; Designed &amp; built by <strong>Pressed Down Digital</strong>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var answers = {};
+  var currentStep = 1;
+
+  /* ── Option cards ── */
+  document.querySelectorAll('.option-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var step = this.dataset.step;
+      document.querySelectorAll('.option-card[data-step="' + step + '"]').forEach(function (c) { c.classList.remove('selected'); });
+      this.classList.add('selected');
+      var val = this.dataset.value;
+
+      if (step === '1') {
+        answers.occasion = val;
+        var otherWrap = document.getElementById('otherOccasionWrap');
+        if (val === '💝 Other') {
+          otherWrap.classList.add('show');
+          document.getElementById('next-1').disabled = false;
+          document.getElementById('otherOccasionInput').focus();
+        } else {
+          otherWrap.classList.remove('show');
+          document.getElementById('next-1').disabled = false;
+          setTimeout(function () { goToStep(2); }, 420);
+        }
+      } else if (step === '2') {
+        answers.style = val;
+        document.getElementById('next-2').disabled = false;
+        setTimeout(function () { goToStep(3); }, 420);
+      }
+    });
+  });
+
+  /* ── Package cards ── */
+  document.querySelectorAll('.pkg-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      document.querySelectorAll('.pkg-card').forEach(function (c) { c.classList.remove('selected'); });
+      this.classList.add('selected');
+      answers.package = this.dataset.value;
+      document.getElementById('next-3').disabled = false;
+    });
+  });
+
+  /* ── Step navigation ── */
+  window.goToStep = function (n) {
+    var cur = document.getElementById('panel-' + currentStep) || document.getElementById('panel-5');
+    if (cur) cur.classList.remove('active');
+
+    for (var i = 1; i <= 4; i++) {
+      var prog = document.getElementById('prog-' + i);
+      if (!prog) continue;
+      prog.classList.remove('active', 'done');
+      var dot = prog.querySelector('.progress__dot');
+      if (i < n) { prog.classList.add('done'); dot.textContent = '✓'; }
+      else if (i === n) { prog.classList.add('active'); dot.textContent = i; }
+      else { dot.textContent = i; }
+    }
+    for (var j = 1; j <= 3; j++) {
+      var line = document.getElementById('line-' + j);
+      if (line) line.classList.toggle('done', j < n);
+    }
+
+    currentStep = n;
+    var panel = document.getElementById('panel-' + n);
+    if (panel) panel.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ── Next buttons ── */
+  document.getElementById('next-1').addEventListener('click', function () {
+    if (answers.occasion === '💝 Other') {
+      var v = document.getElementById('otherOccasionInput').value.trim();
+      if (!v) { document.getElementById('otherOccasionInput').focus(); return; }
+      answers.occasion = '💝 Other — ' + v;
+    }
+    goToStep(2);
+  });
+  document.getElementById('next-2').addEventListener('click', function () { goToStep(3); });
+  document.getElementById('next-3').addEventListener('click', function () { goToStep(4); });
+
+  /* ── Details validation ── */
+  var required = ['f-name', 'f-recipient', 'f-story', 'f-contact'];
+  required.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      var ok = required.every(function (fid) { return document.getElementById(fid).value.trim().length > 0; });
+      document.getElementById('next-4').disabled = !ok;
+    });
+  });
+
+  /* ── Summary ── */
+  window.showSummary = function () {
+    answers.name      = document.getElementById('f-name').value.trim();
+    answers.recipient = document.getElementById('f-recipient').value.trim();
+    answers.story     = document.getElementById('f-story').value.trim();
+    answers.contact   = document.getElementById('f-contact').value.trim();
+    answers.notes     = document.getElementById('f-notes').value.trim() || 'N/A';
+    if (!answers.name || !answers.recipient || !answers.story || !answers.contact) return;
+
+    var rows = [
+      ['🎉 Occasion',  answers.occasion],
+      ['🎵 Style',     answers.style],
+      ['📦 Package',   answers.package],
+      ['👤 For',       answers.recipient],
+      ['📖 Story',     answers.story.length > 140 ? answers.story.slice(0,140) + '…' : answers.story],
+      ['📱 Contact',   answers.contact],
+      ['📝 Notes',     answers.notes],
+      ['🙍 Your Name', answers.name],
+    ];
+    document.getElementById('summaryCard').innerHTML = rows.map(function (r) {
+      return '<div class="summary-row"><span class="summary-label">' + r[0] + '</span><span class="summary-value">' + r[1] + '</span></div>';
+    }).join('');
+
+    document.getElementById('panel-4').classList.remove('active');
+    document.getElementById('panel-5').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ── Submit ── */
+  window.submitOrder = function () {
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/lessizmore.ph@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject:  'New Song Order — ' + answers.occasion,
+        _template: 'table',
+        Name:      answers.name,
+        Occasion:  answers.occasion,
+        Style:     answers.style,
+        Package:   answers.package,
+        For:       answers.recipient,
+        Story:     answers.story,
+        Contact:   answers.contact,
+        Notes:     answers.notes,
+      })
+    }).catch(function () {});
+    document.getElementById('panel-5').classList.remove('active');
+    document.getElementById('panel-success').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+})();
+</script>
+</body>
+</html>
