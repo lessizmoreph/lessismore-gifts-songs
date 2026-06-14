@@ -706,7 +706,7 @@ footer {
       <li><a href="#how-it-works">How It Works</a></li>
       <li><a href="#samples">Sample Songs</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#" class="nav__cta" href="order.html">Order Now</a></li>
+      <li><a href="order.html" class="nav__cta">Order Now</a></li>
     </ul>
     <div class="bg-music-wrap">
       <button class="bg-music-btn" id="bgMusicBtn" aria-label="Play background music">
@@ -731,7 +731,7 @@ footer {
       <li><a href="#samples">Sample Songs</a></li>
       <li><a href="#pricing">Pricing</a></li>
     </ul>
-    <a href="#" class="nav__cta btn" href="order.html">Order Now</a>
+    <a href="order.html" class="nav__cta btn">Order Now</a>
   </div>
 </nav>
 
@@ -1643,7 +1643,7 @@ footer {
 </script>
 
 <!-- ============================================================
-     CHAT ORDER BOT
+     FAQ FLOATING BUTTON
      ============================================================ -->
 <style>
 .chat-fab {
@@ -1670,7 +1670,7 @@ footer {
   background: var(--white); border-radius: 18px;
   box-shadow: 0 24px 80px rgba(0,0,0,.22);
   display: none; flex-direction: column;
-  max-height: 600px; overflow: hidden;
+  max-height: 580px; overflow: hidden;
 }
 .chat-popup.open { display: flex; animation: popupIn .35s cubic-bezier(.2,.8,.2,1); }
 @keyframes popupIn { from { opacity:0; transform:translateY(16px) scale(.96); } to { opacity:1; transform:none; } }
@@ -1692,90 +1692,38 @@ footer {
 }
 .chat-head-close:hover { background: rgba(255,255,255,.22); }
 
-.chat-msgs {
-  flex: 1; overflow-y: auto; padding: 14px 14px 6px;
-  display: flex; flex-direction: column; gap: 10px;
-  scroll-behavior: smooth;
+/* FAQ list */
+.faq-list { flex: 1; overflow-y: auto; padding: 4px 0 0; }
+.faq-item { border-bottom: 1px solid var(--cream-deep,#EFE8DA); }
+.faq-q {
+  width: 100%; background: none; border: none; padding: 15px 16px;
+  text-align: left; font-family: var(--body); font-size: 14px; font-weight: 700;
+  color: var(--brown-deep); cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  transition: color .18s;
 }
-.cmsg { max-width: 88%; display: flex; flex-direction: column; }
-.cmsg.bot { align-self: flex-start; }
-.cmsg.user { align-self: flex-end; }
-.cbubble {
-  padding: 10px 14px; border-radius: 14px;
-  font-size: 14px; line-height: 1.55;
+.faq-q:hover { color: var(--gold); }
+.faq-arrow { font-size: 11px; transition: transform .22s; flex-shrink: 0; color: var(--gold); }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a {
+  display: none; padding: 0 16px 16px;
+  font-size: 13px; line-height: 1.75; color: var(--brown);
 }
-.cmsg.bot .cbubble { background: var(--cream); color: var(--brown-deep); border-bottom-left-radius: 4px; }
-.cmsg.user .cbubble { background: var(--gold); color: var(--white); border-bottom-right-radius: 4px; }
+.faq-item.open .faq-a { display: block; }
+.faq-a strong { color: var(--brown-deep); }
+.faq-a a { color: var(--gold); font-weight: 700; text-decoration: none; }
+.faq-a a:hover { text-decoration: underline; }
+.faq-contact-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 
-.chat-opts {
-  display: flex; flex-wrap: wrap; gap: 7px;
-  padding: 6px 14px 10px; flex-shrink: 0;
-}
-.copt {
-  background: var(--white); border: 1.5px solid var(--cream-dark);
-  color: var(--brown); padding: 7px 13px; border-radius: 20px;
-  font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: all .18s; font-family: var(--body);
-}
-.copt:hover { border-color: var(--gold); background: var(--gold-pale); color: var(--brown-deep); }
-
-.chat-input-row {
-  display: flex; gap: 8px; padding: 10px 14px;
-  border-top: 1px solid var(--cream-dark); flex-shrink: 0;
-}
-.cinput {
-  flex: 1; border: 1.5px solid var(--cream-dark); border-radius: 22px;
-  padding: 9px 14px; font-size: 14px; font-family: var(--body);
-  background: var(--cream); color: var(--brown-deep);
-  outline: none; transition: border-color .2s;
-  resize: none; overflow: hidden; line-height: 1.4;
-  min-height: 40px; max-height: 100px;
-}
-.cinput:focus { border-color: var(--gold); }
-.csend {
-  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-  background: var(--gold); border: none; cursor: pointer;
-  color: var(--white); display: flex; align-items: center; justify-content: center;
-  transition: background .2s, transform .15s; align-self: flex-end;
-}
-.csend:hover { background: var(--brown); transform: scale(1.08); }
-
-.chat-summary-card {
-  background: var(--cream); border-radius: 10px; padding: 12px 14px;
-  font-size: 13px; line-height: 1.75; color: var(--brown-deep);
-  border: 1px solid var(--gold-pale); margin: 0 14px 4px;
-}
-.chat-summary-card b { color: var(--gold); }
-
-.csubmit-btn {
-  margin: 8px 14px 14px; padding: 13px;
-  background: var(--gold); color: var(--white);
-  border: none; border-radius: 10px; cursor: pointer;
-  font-family: var(--body); font-size: 14px; font-weight: 700;
-  transition: background .2s; width: calc(100% - 28px); text-align: center;
-}
-.csubmit-btn:hover { background: var(--brown); }
-
-.chat-success {
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center; padding: 28px 20px; gap: 10px;
-}
-.chat-success-icon { font-size: 52px; }
-.chat-success h3 { font-family: var(--display); font-size: 22px; color: var(--brown-deep); }
-.chat-success p { font-size: 14px; color: var(--brown-mid); line-height: 1.65; }
-.chat-success a {
-  display: block; margin-top: 8px; width: 100%;
-  background: var(--brown-deep); color: var(--white);
-  padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px;
+/* FAQ bottom CTA */
+.faq-cta { padding: 12px 14px 16px; flex-shrink: 0; border-top: 1px solid var(--cream-deep,#EFE8DA); }
+.faq-cta a {
+  display: block; background: var(--gold); color: var(--white);
+  padding: 13px; border-radius: 10px; text-align: center;
+  font-weight: 700; font-size: 14px; text-decoration: none;
   transition: background .2s;
 }
-.chat-success a:hover { background: var(--brown); }
-
-.typing-dots { display: flex; gap: 4px; padding: 12px 14px; background: var(--cream); border-radius: 14px; border-bottom-left-radius: 4px; width: fit-content; }
-.typing-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--brown-light); animation: tdot 1.1s ease-in-out infinite; }
-.typing-dots span:nth-child(2) { animation-delay: .18s; }
-.typing-dots span:nth-child(3) { animation-delay: .36s; }
-@keyframes tdot { 0%,60%,100% { transform:translateY(0); opacity:.45; } 30% { transform:translateY(-6px); opacity:1; } }
+.faq-cta a:hover { background: var(--brown); }
 
 @media (max-width: 480px) {
   .chat-popup { bottom: 0; right: 0; left: 0; width: 100%; max-width: 100%; border-radius: 20px 20px 0 0; max-height: 88vh; }
@@ -1784,308 +1732,117 @@ footer {
 }
 </style>
 
-<!-- Floating Order Button -->
-<button class="chat-fab" id="chatFab" aria-label="Order a personalized song">
-  <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+<!-- FAQ Floating Button -->
+<button class="chat-fab" id="chatFab" aria-label="Frequently Asked Questions">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
   </svg>
-  Order Now
+  Got Questions?
 </button>
 
-<!-- Chat Popup -->
-<div class="chat-popup" id="chatPopup" role="dialog" aria-label="Order a personalized song">
+<!-- FAQ Popup -->
+<div class="chat-popup" id="chatPopup" role="dialog" aria-label="Frequently Asked Questions">
   <div class="chat-head">
     <img src="assets/images/logo-main.png" alt="Less Is More">
     <div class="chat-head-info">
-      <div class="chat-head-name">Less Is More Gifts</div>
-      <div class="chat-head-status">🟢 We reply within hours</div>
+      <div class="chat-head-name">Got Questions? We've Got Answers.</div>
+      <div class="chat-head-status">Tap any question below 👇</div>
     </div>
     <button class="chat-head-close" id="chatClose" aria-label="Close">✕</button>
   </div>
-  <div class="chat-msgs" id="chatMsgs"></div>
-  <div class="chat-opts" id="chatOpts" style="display:none;"></div>
-  <div class="chat-input-row" id="chatInputRow" style="display:none;">
-    <textarea class="cinput" id="chatInput" rows="1" placeholder="Type your answer..."></textarea>
-    <button class="csend" id="chatSend" aria-label="Send">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q">⏱ How long does it take? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        <strong>Lyrics:</strong> 30 minutes – 1 hour<br>
+        <strong>Song production:</strong> ~3 hours (may vary depending on our order queue)<br>
+        <strong>Total turnaround:</strong> Within <strong>24 hours</strong> of your order. We always aim to surprise you faster! 🎵
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">📥 How do I receive my song? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        We'll deliver your finished MP3 via:<br>
+        📧 <strong>Email</strong><br>
+        ☁️ <strong>Google Drive link</strong><br>
+        📲 <strong>Viber</strong> (0905 806 5112)<br><br>
+        Just let us know your preferred method when you order!
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">💳 Do I pay before or after? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        <strong>No payment upfront!</strong> 💛<br>
+        We create your song first. You only pay after you hear it and love it. No risk, all heart.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">🎵 What's in each package? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        🌟 <strong>Bundle – ₱199</strong> · 2 personalized songs (our flagship!)<br><br>
+        🎬 <strong>Slideshow – ₱299</strong> · Song + Ken Burns photo slideshow video<br><br>
+        🎥 <strong>Cinematic – ₱1,999</strong> · Full custom music video production
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">🌐 What language can the song be in? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        We write in <strong>Filipino / Tagalog</strong>, <strong>English</strong>, or a mix of both — whatever feels most personal to you!
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">📞 How can I reach you directly? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        <div class="faq-contact-row">📲 <span><strong>Viber / WhatsApp:</strong> <a href="viber://chat?number=639058065112">0905 806 5112</a></span></div>
+        <div class="faq-contact-row">✉️ <span><strong>Email:</strong> <a href="mailto:lessizmore.ph@gmail.com">lessizmore.ph@gmail.com</a></span></div>
+        <div class="faq-contact-row">💬 <span><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1F7CRmAGyp/" target="_blank" rel="noopener">Message us here</a></span></div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">📸 Can I send photos for the video? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a">
+        Yes! For Slideshow and Cinematic packages, share your photos via:<br>
+        ☁️ <strong>Google Drive link</strong>, or send them directly via <strong>Viber / Email</strong> after ordering. You can even send them later — no rush!
+      </div>
+    </div>
+
+  </div>
+
+  <div class="faq-cta">
+    <a href="order.html">🎵 Ready? Place Your Order →</a>
   </div>
 </div>
 
 <script>
 (function () {
   'use strict';
-
   var fab      = document.getElementById('chatFab');
   var popup    = document.getElementById('chatPopup');
   var closeBtn = document.getElementById('chatClose');
-  var msgsEl   = document.getElementById('chatMsgs');
-  var optsEl   = document.getElementById('chatOpts');
-  var inputRow = document.getElementById('chatInputRow');
-  var inputEl  = document.getElementById('chatInput');
-  var sendBtn  = document.getElementById('chatSend');
 
-  var lang = null; // 'en' or 'tl'
-  var step = 0;
-  var answers = {};
-  var started = false;
-
-  // ── All chat copy in both languages ──────────────────────────
-  var copy = {
-    en: {
-      welcome:   "Hi there! 👋 Welcome to Less Is More Gifts. I'll help you order your personalized song in just a few steps.",
-      langQ:     "First — which language would you like to use?",
-      occasionQ: "What's the occasion?",
-      occasions: ['🎂 Birthday','💍 Anniversary','💒 Wedding','👨 Father\'s Day','💐 Mother\'s Day','🎓 Graduation','✝️ Devotional','💝 Other'],
-      recipientQ:"Who is the song for? Tell me their name and your relationship to them.",
-      recipientP:"e.g. My dad Roberto, or My best friend Ana",
-      storyQ:    "Now the most important part 💛 Tell me about them — what makes them special? Share any memories or moments you want in the song.",
-      storyP:    "Share as much as you like...",
-      styleQ:    "What music style fits best?",
-      styles:    ['🎵 Pop / OPM','🙏 Worship / Devotional','🎸 Acoustic / Folk','💃 Upbeat / Celebratory','🎤 R&B / Soul','🎼 Classical / Ballad','🤷 Not sure — surprise me!'],
-      packageQ:  "Which package would you like?",
-      packages:  ['🌟 Bundle — ₱199 (2 songs)','🎬 Slideshow Video — ₱299 (Song + Ken Burns video)','🎥 Cinematic — ₱1,999 (Full music video)'],
-      contactQ:  "Almost done! 🙌 What's your name and best contact number so we can reach you?",
-      contactP:  "e.g. Maria Santos, 09171234567",
-      occasionOtherQ: "You selected 'Other' — please describe the occasion briefly.",
-      occasionOtherP: "e.g. Retirement party, Debut, Baptism, Farewell...",
-      notesQ:    "Last one! 📝 Any special notes or requests for us? (Type N/A if none)",
-      notesP:    "e.g. Please include the word 'Ilaw', she loves acoustic guitar...",
-      summaryQ:  "Here's your order summary! Please review:",
-      summaryBtn:"✅ Confirm & Send Order",
-      successH:  "Order Received! 🎵",
-      successP:  "Thank you! We'll contact you within 24 hours to confirm your personalized song.",
-      fbBtn:     "💬 Message us on Facebook too",
-      orderLbl:  "📋 Your Order",
-    },
-    tl: {
-      welcome:   "Kumusta! 👋 Maligayang pagdating sa Less Is More Gifts. Tutulungan kita mag-order ng personalized na kanta sa ilang hakbang lang.",
-      langQ:     "Una — anong wika ang gusto mong gamitin?",
-      occasionQ: "Ano ang okasyon?",
-      occasions: ['🎂 Kaarawan','💍 Anibersaryo','💒 Kasal','👨 Araw ng Ama','💐 Araw ng Ina','🎓 Graduation','✝️ Debosyonal','💝 Iba pa'],
-      recipientQ:"Para kanino ang kanta? Sabihin mo ang kanyang pangalan at relasyon ninyo.",
-      recipientP:"hal. Ang aking tatay na si Roberto, o ang aking kaibigan na si Ana",
-      storyQ:    "Ngayon ang pinakamahalagang bahagi 💛 Kwentuhan mo ako tungkol sa kanya — ano ang nagpapaespesyal sa kanya? May mga alaala o sandali bang gusto mong isama sa kanta?",
-      storyP:    "Ibahagi ang gusto mo...",
-      styleQ:    "Anong estilo ng musika ang pinakaangkop?",
-      styles:    ['🎵 Pop / OPM','🙏 Worship / Debosyonal','🎸 Acoustic / Folk','💃 Masaya / Celebrasyon','🎤 R&B / Soul','🎼 Classical / Balad','🤷 Hindi ko alam — ikaw na bahala!'],
-      packageQ:  "Anong pakete ang gusto mo?",
-      packages:  ['🌟 Bundle — ₱199 (2 kanta)','🎬 Slideshow Video — ₱299 (Kanta + Ken Burns video)','🎥 Cinematic — ₱1,999 (Buong music video)'],
-      contactQ:  "Malapit na! 🙌 Ano ang iyong pangalan at contact number para makontak ka namin?",
-      contactP:  "hal. Maria Santos, 09171234567",
-      occasionOtherQ: "Pinili mo ang 'Iba pa' — ilarawan nang maikli ang okasyon.",
-      occasionOtherP: "hal. Retirement party, Debut, Binyag, Paalam...",
-      notesQ:    "Huli na! 📝 May espesyal ka bang tala o kahilingan para sa amin? (I-type ang N/A kung wala)",
-      notesP:    "hal. Pakisama ang salitang 'Ilaw', mahilig siya sa acoustic guitar...",
-      summaryQ:  "Ito ang buod ng iyong order! Pakisuri:",
-      summaryBtn:"✅ Kumpirmahin at Ipadala",
-      successH:  "Natanggap ang Order! 🎵",
-      successP:  "Salamat! Makikipag-ugnayan kami sa iyo sa loob ng 24 na oras para kumpirmahin ang iyong personalized na kanta.",
-      fbBtn:     "💬 Mag-message din sa amin sa Facebook",
-      orderLbl:  "📋 Ang Iyong Order",
-    }
-  };
-
-  var STEPS = ['occasion','recipient','story','style','package','contact','notes'];
-
-  // ── UI helpers ────────────────────────────────────────────────
-  function scrollBot() { msgsEl.scrollTop = msgsEl.scrollHeight; }
-
-  function addBotMsg(text) {
-    return new Promise(function (resolve) {
-      var wrap = document.createElement('div');
-      wrap.className = 'cmsg bot';
-      wrap.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
-      msgsEl.appendChild(wrap);
-      scrollBot();
-      setTimeout(function () {
-        wrap.innerHTML = '<div class="cbubble">' + text + '</div>';
-        scrollBot();
-        resolve();
-      }, 750);
+  // FAQ accordion
+  popup.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = this.parentElement;
+      var isOpen = item.classList.contains('open');
+      popup.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+      if (!isOpen) item.classList.add('open');
     });
-  }
-
-  function addUserMsg(text) {
-    var wrap = document.createElement('div');
-    wrap.className = 'cmsg user';
-    wrap.innerHTML = '<div class="cbubble">' + text.replace(/</g,'&lt;') + '</div>';
-    msgsEl.appendChild(wrap);
-    scrollBot();
-  }
-
-  function showOpts(options, onPick) {
-    optsEl.innerHTML = '';
-    optsEl.style.display = 'flex';
-    inputRow.style.display = 'none';
-    options.forEach(function (opt) {
-      var btn = document.createElement('button');
-      btn.className = 'copt';
-      btn.textContent = opt;
-      btn.addEventListener('click', function () {
-        optsEl.innerHTML = '';
-        optsEl.style.display = 'none';
-        onPick(opt);
-      });
-      optsEl.appendChild(btn);
-    });
-  }
-
-  function showInput(placeholder, multiline) {
-    inputRow.style.display = 'flex';
-    optsEl.style.display = 'none';
-    inputEl.placeholder = placeholder;
-    inputEl.rows = multiline ? 3 : 1;
-    inputEl.value = '';
-    setTimeout(function () { inputEl.focus(); }, 100);
-  }
-
-  function hideAll() {
-    optsEl.style.display = 'none';
-    inputRow.style.display = 'none';
-    optsEl.innerHTML = '';
-  }
-
-  // ── Language pick ─────────────────────────────────────────────
-  function pickLanguage() {
-    addBotMsg(copy.en.welcome).then(function () {
-      return addBotMsg(copy.en.langQ);
-    }).then(function () {
-      showOpts(['🇵🇭 Filipino / Tagalog', '🇺🇸 English'], function (choice) {
-        lang = choice.indexOf('English') !== -1 ? 'en' : 'tl';
-        addUserMsg(choice);
-        step = 0;
-        runStep();
-      });
-    });
-  }
-
-  // ── Step runner ───────────────────────────────────────────────
-  function runStep() {
-    var c = copy[lang];
-    var id = STEPS[step];
-
-    if (step >= STEPS.length) { showSummary(); return; }
-
-    var qMap = {
-      occasion:      function () { addBotMsg(c.occasionQ).then(function () { showOpts(c.occasions, pick); }); },
-      occasionOther: function () { addBotMsg(c.occasionOtherQ).then(function () { showInput(c.occasionOtherP, false); }); },
-      recipient:     function () { addBotMsg(c.recipientQ).then(function () { showInput(c.recipientP, false); }); },
-      story:         function () { addBotMsg(c.storyQ).then(function () { showInput(c.storyP, true); }); },
-      style:         function () { addBotMsg(c.styleQ).then(function () { showOpts(c.styles, pick); }); },
-      package:       function () { addBotMsg(c.packageQ).then(function () { showOpts(c.packages, pick); }); },
-      contact:       function () { addBotMsg(c.contactQ).then(function () { showInput(c.contactP, false); }); },
-      notes:         function () { addBotMsg(c.notesQ).then(function () { showInput(c.notesP, true); }); }
-    };
-
-    qMap[id]();
-  }
-
-  function pick(val) {
-    answers[STEPS[step]] = val;
-    addUserMsg(val);
-    // If "Other / Iba pa" chosen for occasion, insert a follow-up text step
-    if (STEPS[step] === 'occasion' && (val.indexOf('Other') !== -1 || val.indexOf('Iba pa') !== -1)) {
-      STEPS.splice(step + 1, 0, 'occasionOther');
-    }
-    step++;
-    runStep();
-  }
-
-  function handleSend() {
-    var val = inputEl.value.trim();
-    if (!val) return;
-    // occasionOther appends detail to the occasion answer
-    if (STEPS[step] === 'occasionOther') {
-      answers.occasion = answers.occasion + ' — ' + val;
-    } else {
-      answers[STEPS[step]] = val;
-    }
-    addUserMsg(val);
-    inputEl.value = '';
-    inputEl.rows = 1;
-    hideAll();
-    step++;
-    runStep();
-  }
-
-  sendBtn.addEventListener('click', handleSend);
-  inputEl.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
-  });
-  // Auto-grow textarea
-  inputEl.addEventListener('input', function () {
-    this.style.height = 'auto';
-    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
   });
 
-  // ── Summary & submit ──────────────────────────────────────────
-  function showSummary() {
-    var c = copy[lang];
-    hideAll();
-    addBotMsg(c.summaryQ).then(function () {
-      var card = document.createElement('div');
-      card.className = 'chat-summary-card';
-      card.innerHTML =
-        '<b>' + c.orderLbl + '</b>' +
-        '🎉 ' + (lang==='en'?'Occasion':'Okasyon') + ': ' + answers.occasion + '<br>' +
-        '👤 ' + (lang==='en'?'For':'Para kay') + ': ' + answers.recipient + '<br>' +
-        '📖 ' + (lang==='en'?'Story':'Kwento') + ': ' + answers.story + '<br>' +
-        '🎵 ' + (lang==='en'?'Style':'Estilo') + ': ' + answers.style + '<br>' +
-        '📦 ' + (lang==='en'?'Package':'Pakete') + ': ' + answers.package + '<br>' +
-        '📱 ' + (lang==='en'?'Contact':'Contact') + ': ' + answers.contact + '<br>' +
-        '📝 ' + (lang==='en'?'Notes':'Tala') + ': ' + (answers.notes || 'N/A');
-      msgsEl.appendChild(card);
-
-      var btn = document.createElement('button');
-      btn.className = 'csubmit-btn';
-      btn.textContent = c.summaryBtn;
-      btn.addEventListener('click', function () { submitOrder(c); });
-      msgsEl.appendChild(btn);
-      scrollBot();
-    });
-  }
-
-  function submitOrder(c) {
-    // Send to email via FormSubmit (free, no account needed — first order triggers a one-time activation email to you)
-    fetch('https://formsubmit.co/ajax/lessizmore.ph@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'New Song Order — ' + answers.occasion,
-        _template: 'table',
-        Language: lang === 'en' ? 'English' : 'Filipino/Tagalog',
-        Occasion: answers.occasion,
-        For: answers.recipient,
-        Story: answers.story,
-        Style: answers.style,
-        Package: answers.package,
-        Contact: answers.contact,
-        Notes: answers.notes || 'N/A'
-      })
-    }).catch(function () {});
-
-    // Show success
-    msgsEl.innerHTML = '';
-    var s = document.createElement('div');
-    s.className = 'chat-success';
-    s.innerHTML =
-      '<div class="chat-success-icon">🎵</div>' +
-      '<h3>' + c.successH + '</h3>' +
-      '<p>' + c.successP + '</p>' +
-      '<a href="https://www.facebook.com/profile.php?id=100064516277140" target="_blank" rel="noopener">' + c.fbBtn + '</a>';
-    msgsEl.appendChild(s);
-    hideAll();
-    scrollBot();
-  }
-
-  // ── Open / close ──────────────────────────────────────────────
-  fab.addEventListener('click', function () {
-    popup.classList.add('open');
-    if (!started) { started = true; setTimeout(pickLanguage, 350); }
-  });
+  fab.addEventListener('click', function () { popup.classList.toggle('open'); });
   closeBtn.addEventListener('click', function () { popup.classList.remove('open'); });
-
+  document.addEventListener('click', function (e) {
+    if (!popup.contains(e.target) && e.target !== fab) popup.classList.remove('open');
+  });
 })();
 </script>
 
