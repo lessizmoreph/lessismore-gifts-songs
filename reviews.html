@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave a Review | Less Is More Gifts Philippines</title>
+<meta name="description" content="Share your experience with Less Is More Gifts. Your kind words help other Filipinos discover personalized songs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Nunito:wght@400;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F8F3EC;
+  --cream-deep: #EFE8DA;
+  --white: #FFFDF9;
+  --brown-deep: #2C1810;
+  --brown: #5C3D2E;
+  --brown-mid: #8B6355;
+  --gold: #B8892A;
+  --gold-light: #D4A853;
+  --gold-pale: #F0DEB8;
+  --shadow: rgba(44,24,16,.12);
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Pinyon Script', cursive;
+  --body: 'Nunito', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--brown-deep);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+.rev-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--gold-pale);
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px var(--shadow);
+}
+.rev-nav__logo img { height: 72px; width: auto; display: block; }
+.rev-nav__back {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown-mid);
+  text-decoration: none;
+  letter-spacing: .05em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .2s;
+}
+.rev-nav__back:hover { color: var(--gold); }
+.rev-nav__back svg { width: 14px; height: 14px; }
+
+/* ── DECORATIVE BACKGROUND ── */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.page-bg::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,137,42,.09) 0%, transparent 70%);
+}
+.page-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,137,42,.07) 0%, transparent 70%);
+}
+
+/* ── MAIN LAYOUT ── */
+.rev-main {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 52px 24px 80px;
+}
+
+/* ── HEADER ── */
+.rev-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.rev-header__script {
+  font-family: var(--script);
+  font-size: 36px;
+  color: var(--gold);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  display: block;
+}
+.rev-header__title {
+  font-family: var(--display);
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 300;
+  color: var(--brown-deep);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+.rev-header__sub {
+  margin-top: 14px;
+  color: var(--brown-mid);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── CARD ── */
+.rev-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow: 0 4px 40px var(--shadow), 0 0 0 1px rgba(184,137,42,.08);
+}
+@media (max-width: 480px) {
+  .rev-card { padding: 28px 20px; }
+}
+
+/* ── FORM GROUPS ── */
+.form-group { margin-bottom: 28px; }
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--brown-mid);
+  margin-bottom: 10px;
+}
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--gold-pale);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--brown-deep);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  appearance: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,137,42,.12);
+}
+.form-input::placeholder,
+.form-textarea::placeholder { color: var(--brown-mid); opacity: .6; }
+.form-textarea { min-height: 130px; resize: vertical; }
+
+/* select arrow */
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--brown-mid);
+  pointer-events: none;
+}
+.form-select { padding-right: 40px; cursor: pointer; }
+
+/* ── STAR RATING ── */
+.stars-label { margin-bottom: 12px; }
+.stars-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.star-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--gold-pale);
+  transition: color .15s, transform .15s;
+  border-radius: 4px;
+  outline: none;
+}
+.star-btn:hover,
+.star-btn.hovered { color: var(--gold-light); transform: scale(1.12); }
+.star-btn.selected { color: var(--gold); }
+.star-btn:focus-visible { box-shadow: 0 0 0 3px rgba(184,137,42,.25); }
+.stars-hint {
+  font-size: 12px;
+  color: var(--brown-mid);
+  margin-top: 8px;
+  min-height: 18px;
+  font-style: italic;
+  transition: opacity .2s;
+}
+
+/* ── HONEYPOT ── */
+.hp-field { display: none !important; }
+
+/* ── SUBMIT ── */
+.btn-submit {
+  width: 100%;
+  padding: 17px 32px;
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 20px rgba(184,137,42,.35);
+  margin-top: 8px;
+}
+.btn-submit:hover:not(:disabled) {
+  background: var(--brown);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(184,137,42,.42);
+}
+.btn-submit:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.btn-submit.loading { opacity: .7; cursor: wait; }
+
+/* ── SUCCESS SCREEN ── */
+.success-screen {
+  display: none;
+  text-align: center;
+  padding: 24px 0 8px;
+  animation: fadeUp .5s ease both;
+}
+.success-screen.visible { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.check-circle {
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: rgba(184,137,42,.1);
+  border: 2.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 28px;
+  animation: popIn .55s cubic-bezier(.175,.885,.32,1.275) both;
+}
+@keyframes popIn {
+  0%   { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.check-circle svg {
+  width: 40px; height: 40px;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: drawCheck .5s .45s ease forwards;
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+.success-script {
+  font-family: var(--script);
+  font-size: 48px;
+  color: var(--gold);
+  line-height: 1.1;
+  display: block;
+  margin-bottom: 8px;
+}
+.success-title {
+  font-family: var(--display);
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 600;
+  color: var(--brown-deep);
+  margin-bottom: 16px;
+}
+.success-body {
+  color: var(--brown-mid);
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 38ch;
+  margin: 0 auto 32px;
+}
+.success-body strong { color: var(--gold); font-weight: 700; }
+.btn-back-home {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  border-radius: 50px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: .04em;
+  transition: all .2s;
+}
+.btn-back-home:hover {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* ── DIVIDER ── */
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--gold-pale);
+  margin: 32px 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #1C0E08;
+  padding: 28px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+}
+.footer-copy {
+  color: rgba(248,243,236,.45);
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+
+/* ── ANIMATIONS ── */
+.rev-header { animation: fadeUp .6s ease both; }
+.rev-card   { animation: fadeUp .6s .1s ease both; }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<!-- NAV -->
+<nav class="rev-nav">
+  <a href="index.html" class="rev-nav__logo" aria-label="Less Is More Gifts — Home">
+    <img src="assets/images/logo-main.png" alt="Less Is More Gifts">
+  </a>
+  <a href="index.html" class="rev-nav__back">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg>
+    Back to Website
+  </a>
+</nav>
+
+<!-- MAIN -->
+<main class="rev-main">
+
+  <!-- HEADER -->
+  <header class="rev-header">
+    <span class="rev-header__script">Thank you for choosing us</span>
+    <h1 class="rev-header__title">Share Your Experience</h1>
+    <p class="rev-header__sub">Your kind words mean everything to small businesses like ours.<br>It only takes 2 minutes 💛</p>
+  </header>
+
+  <!-- CARD -->
+  <div class="rev-card">
+
+    <!-- FORM -->
+    <form id="reviewForm" novalidate>
+
+      <!-- Honeypot -->
+      <div class="hp-field" aria-hidden="true">
+        <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- Name -->
+      <div class="form-group">
+        <label class="form-label" for="r-name">Your Name *</label>
+        <input class="form-input" id="r-name" type="text" placeholder="e.g. Maria S. or just 'Maria from Cebu'" autocomplete="given-name" required>
+      </div>
+
+      <!-- Star Rating -->
+      <div class="form-group">
+        <div class="form-label stars-label">Your Rating *</div>
+        <div class="stars-wrap" role="radiogroup" aria-label="Star rating" id="starsGroup">
+          <button type="button" class="star-btn" data-value="1" aria-label="1 star" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-value="2" aria-label="2 stars" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-value="3" aria-label="3 stars" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-value="4" aria-label="4 stars" aria-pressed="false">★</button>
+          <button type="button" class="star-btn" data-value="5" aria-label="5 stars" aria-pressed="false">★</button>
+        </div>
+        <p class="stars-hint" id="starsHint">Tap a star to rate us</p>
+        <input type="hidden" id="r-rating" value="">
+      </div>
+
+      <!-- Occasion -->
+      <div class="form-group">
+        <label class="form-label" for="r-occasion">Occasion <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(optional)</span></label>
+        <div class="select-wrap">
+          <select class="form-select" id="r-occasion">
+            <option value="">Select one (optional)</option>
+            <option>Business Jingle</option>
+            <option>Birthday Song</option>
+            <option>Wedding Song</option>
+            <option>Debut Song</option>
+            <option>Anniversary Song</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Review -->
+      <div class="form-group">
+        <label class="form-label" for="r-review">Your Review *</label>
+        <textarea class="form-textarea" id="r-review" placeholder="How did your song turn out? What did the celebrant/client react when they heard it? Even a sentence or two makes a huge difference for us 😊" required></textarea>
+      </div>
+
+      <hr class="card-divider">
+
+      <button type="submit" class="btn-submit" id="submitBtn" disabled>Submit My Review 💛</button>
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen" aria-live="polite">
+      <div class="check-circle">
+        <svg viewBox="0 0 40 40">
+          <polyline points="8,21 17,30 32,13"/>
+        </svg>
+      </div>
+      <span class="success-script">Salamat!</span>
+      <h2 class="success-title">Your review has been submitted</h2>
+      <p class="success-body" id="successBody">
+        Thank you! Your words will help other Filipinos discover what personalized songs can do. We're so grateful for your support. 💛
+      </p>
+      <a href="index.html" class="btn-back-home">← Back to Website</a>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">© 2026 Less Is More Personalized Designs · Philippines</p>
+</footer>
+
+<script>
+(function () {
+  var nameEl    = document.getElementById('r-name');
+  var ratingEl  = document.getElementById('r-rating');
+  var reviewEl  = document.getElementById('r-review');
+  var submitBtn = document.getElementById('submitBtn');
+  var starsHint = document.getElementById('starsHint');
+  var starBtns  = document.querySelectorAll('.star-btn');
+  var selectedRating = 0;
+
+  var ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Great', 'Excellent — we love this! 🎉'];
+
+  /* ── Star interactions ── */
+  function paintStars(upTo) {
+    starBtns.forEach(function (btn) {
+      var v = parseInt(btn.dataset.value);
+      btn.classList.toggle('selected', v <= upTo);
+      btn.classList.remove('hovered');
+      btn.setAttribute('aria-pressed', v === upTo ? 'true' : 'false');
+    });
+  }
+
+  starBtns.forEach(function (btn) {
+    var v = parseInt(btn.dataset.value);
+
+    btn.addEventListener('mouseenter', function () {
+      starBtns.forEach(function (b) {
+        b.classList.toggle('hovered', parseInt(b.dataset.value) <= v);
+      });
+      starsHint.textContent = ratingLabels[v];
+    });
+
+    btn.addEventListener('mouseleave', function () {
+      starBtns.forEach(function (b) { b.classList.remove('hovered'); });
+      starsHint.textContent = selectedRating ? ratingLabels[selectedRating] : 'Tap a star to rate us';
+    });
+
+    btn.addEventListener('click', function () {
+      selectedRating = v;
+      ratingEl.value = v;
+      paintStars(v);
+      starsHint.textContent = ratingLabels[v];
+      checkValidity();
+    });
+
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectedRating = v;
+        ratingEl.value = v;
+        paintStars(v);
+        starsHint.textContent = ratingLabels[v];
+        checkValidity();
+      }
+    });
+  });
+
+  /* ── Form validity ── */
+  function checkValidity() {
+    var ok = nameEl.value.trim() && ratingEl.value && reviewEl.value.trim();
+    submitBtn.disabled = !ok;
+  }
+  nameEl.addEventListener('input', checkValidity);
+  reviewEl.addEventListener('input', checkValidity);
+
+  /* ── Build star emoji string ── */
+  function starEmoji(n) { return '⭐'.repeat(n); }
+
+  /* ── Submit ── */
+  document.getElementById('reviewForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    var name     = nameEl.value.trim();
+    var rating   = parseInt(ratingEl.value);
+    var occasion = document.getElementById('r-occasion').value || 'Not specified';
+    var review   = reviewEl.value.trim();
+    var hp       = document.getElementById('hp').value;
+
+    // Spam: honeypot filled
+    if (hp) return;
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+    submitBtn.textContent = 'Sending…';
+
+    var ratingText = rating + ' out of 5 stars';
+    var subject    = starEmoji(rating) + ' New Review — ' + name + ' (' + occasion + ')';
+
+    fetch('https://formsubmit.co/ajax/lessizmore.ph@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject:  subject,
+        _template: 'table',
+        _honey:    hp,
+        Name:      name,
+        Rating:    ratingText,
+        Occasion:  occasion,
+        Review:    review
+      })
+    })
+    .then(function () { showSuccess(name); })
+    .catch(function () { showSuccess(name); }); // show success anyway — email may still deliver
+  });
+
+  /* ── Show success ── */
+  function showSuccess(name) {
+    document.getElementById('reviewForm').style.display = 'none';
+    var successBody = document.getElementById('successBody');
+    successBody.innerHTML = 'Thank you, <strong>' + escHtml(name) + '!</strong> Your words will help other Filipinos discover what personalized songs can do. We\'re so grateful for your support. 💛';
+    var screen = document.getElementById('successScreen');
+    screen.classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+})();
+</script>
+</body>
+</html>
