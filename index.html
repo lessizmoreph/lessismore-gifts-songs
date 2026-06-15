@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personalized Songs Philippines | Less Is More Gifts — Starting at ₱199</title>
-<meta name="description" content="Order a custom personalized song for any occasion — birthdays, anniversaries, weddings, Father's Day & more. Professional quality, delivered within 24 hours. Starting at ₱199. Based in the Philippines.">
+<meta name="description" content="Order a custom personalized song in the Philippines — birthdays, anniversaries, weddings, business jingles & more. Delivered within 24 hours. No payment upfront. Starting at ₱199. Trusted since 2014.">
 <meta name="keywords" content="personalized song Philippines, custom song Philippines, personalized gift Philippines, birthday song Philippines, anniversary song, wedding song, Father's Day song, Less Is More Gifts, customized song, ₱199 song">
 <meta name="author" content="Less Is More Personalized Gifts">
 <meta name="robots" content="index, follow">
@@ -25,34 +25,246 @@
 <meta name="twitter:description" content="Custom songs for any occasion. Starting at ₱199. Delivered within 24 hours.">
 <meta name="twitter:image" content="https://www.lessismoreph.online/assets/images/hero-family.jpg">
 
-<!-- Structured Data for Google -->
+<!-- Geo signals -->
+<meta name="geo.region" content="PH">
+<meta name="geo.country" content="Philippines">
+<meta http-equiv="content-language" content="en-PH">
+
+<!-- Structured Data — @graph (SEO + AEO) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Less Is More Personalized Gifts",
-  "description": "Custom personalized songs for birthdays, anniversaries, weddings, Father's Day and more. Starting at ₱199.",
-  "url": "https://www.lessismoreph.online",
-  "email": "lessizmore.ph@gmail.com",
-  "foundingDate": "2014",
-  "areaServed": "Philippines",
-  "priceRange": "₱199 - ₱1,999",
-  "sameAs": ["https://www.facebook.com/profile.php?id=100064516277140"],
-  "offers": [
+  "@graph": [
+
     {
-      "@type": "Offer",
-      "name": "Personalized Song — Bundle",
-      "price": "199",
-      "priceCurrency": "PHP",
-      "description": "1 original personalized song delivered within 24 hours"
+      "@type": "Organization",
+      "@id": "https://www.lessismoreph.online/#organization",
+      "name": "Less Is More Personalized Gifts",
+      "alternateName": ["Less Is More Gifts", "LIM Gifts"],
+      "url": "https://www.lessismoreph.online",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.lessismoreph.online/assets/images/logo-main.png"
+      },
+      "email": "lessizmore.ph@gmail.com",
+      "foundingDate": "2014",
+      "sameAs": ["https://www.facebook.com/profile.php?id=100064516277140"]
     },
+
     {
-      "@type": "Offer",
-      "name": "Personalized Songs — Bundle",
-      "price": "199",
-      "priceCurrency": "PHP",
-      "description": "2 original personalized songs delivered within 24 hours"
+      "@type": "LocalBusiness",
+      "@id": "https://www.lessismoreph.online/#business",
+      "name": "Less Is More Personalized Gifts",
+      "description": "Custom personalized songs for birthdays, anniversaries, weddings, Father's Day, Mother's Day, graduations, business jingles, and devotional hymns in the Philippines. Professional quality, delivered within 24 hours. No payment upfront. Starting at ₱199.",
+      "url": "https://www.lessismoreph.online",
+      "email": "lessizmore.ph@gmail.com",
+      "foundingDate": "2014",
+      "priceRange": "₱199–₱1,999",
+      "currenciesAccepted": "PHP",
+      "logo": "https://www.lessismoreph.online/assets/images/logo-main.png",
+      "image": "https://www.lessismoreph.online/assets/images/hero-family.jpg",
+      "areaServed": { "@type": "Country", "name": "Philippines" },
+      "sameAs": ["https://www.facebook.com/profile.php?id=100064516277140"],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "1",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Jade E." },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "The song is perfect! It was nicely done and the arrangement was truly heartfelt. Highly recommended.",
+          "datePublished": "2026-06-15"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Personalized Song Packages",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Bundle — 2 Personalized Songs",
+            "description": "2 original personalized songs crafted from your story. Delivered within 24 hours via email or Google Drive.",
+            "price": "199",
+            "priceCurrency": "PHP",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.lessismoreph.online/order.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Slideshow — Song + Photo Video",
+            "description": "1 personalized song plus a Ken Burns photo slideshow video. Perfect for sharing at events or online.",
+            "price": "299",
+            "priceCurrency": "PHP",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.lessismoreph.online/order.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Cinematic — Full Music Video",
+            "description": "A fully produced custom music video featuring your personalized song.",
+            "price": "1999",
+            "priceCurrency": "PHP",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.lessismoreph.online/order.html"
+          }
+        ]
+      }
+    },
+
+    {
+      "@type": "WebSite",
+      "@id": "https://www.lessismoreph.online/#website",
+      "url": "https://www.lessismoreph.online",
+      "name": "Less Is More Gifts",
+      "description": "Custom personalized songs for any occasion in the Philippines. Starting at ₱199.",
+      "publisher": { "@id": "https://www.lessismoreph.online/#organization" },
+      "inLanguage": "en-PH"
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://www.lessismoreph.online/#webpage",
+      "url": "https://www.lessismoreph.online",
+      "name": "Personalized Songs Philippines | Less Is More Gifts — Starting at ₱199",
+      "description": "Order a custom personalized song for any occasion — birthdays, anniversaries, weddings, Father's Day & more. Professional quality, delivered within 24 hours. Starting at ₱199. Based in the Philippines.",
+      "isPartOf": { "@id": "https://www.lessismoreph.online/#website" },
+      "about": { "@id": "https://www.lessismoreph.online/#business" },
+      "inLanguage": "en-PH",
+      "datePublished": "2026-01-01",
+      "dateModified": "2026-06-15",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".hero__title", ".hero__sub", ".order-header__title"]
+      }
+    },
+
+    {
+      "@type": "Service",
+      "@id": "https://www.lessismoreph.online/#service",
+      "name": "Personalized Song Creation",
+      "serviceType": "Custom Music Composition",
+      "description": "We create original, professionally-produced personalized songs based on your story. Available for birthdays, anniversaries, weddings, Father's Day, Mother's Day, graduations, debut parties, business jingles, and devotional worship songs.",
+      "provider": { "@id": "https://www.lessismoreph.online/#business" },
+      "areaServed": { "@type": "Country", "name": "Philippines" },
+      "termsOfService": "No payment required upfront. You only pay after you hear the song and love it.",
+      "availableLanguage": ["Filipino", "Tagalog", "English"],
+      "offers": {
+        "@type": "Offer",
+        "name": "Bundle — 2 Personalized Songs",
+        "price": "199",
+        "priceCurrency": "PHP"
+      }
+    },
+
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.lessismoreph.online/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does it take to get a personalized song in the Philippines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lyrics take 30 minutes to 1 hour. Song production takes approximately 3 hours. Total turnaround is within 24 hours of your order from Less Is More Gifts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I receive my personalized song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We deliver your finished MP3 via email or Google Drive link. Just include your email address when you place your order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to pay before I receive my personalized song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No payment upfront. Less Is More Gifts creates your song first. You only pay after you hear it and love it. No risk at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a personalized song cost in the Philippines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Less Is More Gifts offers three packages: Bundle (₱199) — 2 personalized songs; Slideshow (₱299) — 1 song plus a Ken Burns photo slideshow video; Cinematic (₱1,999) — a full custom music video production."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a personalized song be in Filipino or Tagalog?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We write personalized songs in Filipino / Tagalog, English, or a mix of both — whatever feels most personal to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get a custom business jingle in the Philippines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Less Is More Gifts creates custom business jingles for small businesses in the Philippines. A catchy, memorable jingle makes your brand unforgettable. Starting at ₱199."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Less Is More Gifts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The fastest way is through Facebook Messenger at facebook.com/share/1F7CRmAGyp/. You can also email lessizmore.ph@gmail.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I send photos for a personalized song video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. For Slideshow and Cinematic packages, send your photos via Google Drive link, Facebook Messenger, or email after ordering. You can send them later — no rush."
+          }
+        }
+      ]
+    },
+
+    {
+      "@type": "HowTo",
+      "@id": "https://www.lessismoreph.online/#howto",
+      "name": "How to Order a Personalized Song from Less Is More Gifts",
+      "description": "Order a custom personalized song in 3 simple steps. No payment required upfront. Delivered within 24 hours.",
+      "totalTime": "PT24H",
+      "supply": [
+        { "@type": "HowToSupply", "name": "Story details about the recipient" },
+        { "@type": "HowToSupply", "name": "Your email address for delivery" }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": "1",
+          "name": "Tell Us Your Story",
+          "text": "Share the details — the recipient's name, the occasion, key memories, and the feeling you want to capture. The more you share, the more personal the song.",
+          "url": "https://www.lessismoreph.online/order.html"
+        },
+        {
+          "@type": "HowToStep",
+          "position": "2",
+          "name": "We Craft Your Song",
+          "text": "Our team creates a unique, professional-quality song using your story. Lyrics, melody, and arrangement — all personalized just for you. Delivered within 24 hours."
+        },
+        {
+          "@type": "HowToStep",
+          "position": "3",
+          "name": "You Share the Moment",
+          "text": "Receive your finished song via email or Google Drive. Play it at the party, send it as a voice message, or present it as the most meaningful gift they have ever received. Pay only after you love it."
+        }
+      ]
     }
+
   ]
 }
 </script>
