@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free PDF Tools — Merge, Split & Compress Online | Less Is More</title>
+<meta name="description" content="Merge multiple PDFs into one, split a PDF into pages, or compress a PDF to reduce file size — all free and entirely in your browser. No upload to any server.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.lessismoreph.online/tools/pdf-tools.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- pdf-lib -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<!-- PDF.js (for compress/render) -->
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<!-- JSZip (for split → multiple files) -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{
+  --cream:#F8F3EC;--cream-deep:#EFE8DA;--white:#FFFDF9;
+  --brown-deep:#2C1810;--brown:#5C3D2E;--brown-mid:#8B6355;
+  --gold:#B8892A;--gold-light:#D4A853;--gold-pale:#F0DEB8;
+  --shadow:rgba(44,24,16,.12);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Nunito',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);color:var(--brown-deep);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+.t-nav{background:var(--white);border-bottom:1px solid var(--gold-pale);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px var(--shadow);}
+.t-nav__logo img{height:68px;width:auto;}
+.t-nav__links{display:flex;align-items:center;gap:20px;}
+.t-nav__link{font-size:13px;font-weight:700;color:var(--brown-mid);letter-spacing:.05em;transition:color .2s;}
+.t-nav__link:hover{color:var(--gold);}
+.t-main{max-width:700px;margin:0 auto;padding:52px 24px 80px;}
+.t-header{text-align:center;margin-bottom:40px;}
+.t-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.t-h1{font-family:var(--display);font-size:clamp(28px,5vw,44px);font-weight:300;color:var(--brown-deep);line-height:1.1;margin-bottom:12px;}
+.t-sub{color:var(--brown-mid);font-size:15px;line-height:1.7;}
+.t-privacy{margin-top:10px;font-size:12px;color:var(--brown-mid);}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--cream-deep);border-radius:12px;padding:4px;margin-bottom:28px;}
+.tab-btn{flex:1;padding:11px 8px;border:none;border-radius:9px;background:transparent;cursor:pointer;font-family:var(--body);font-size:13px;font-weight:700;color:var(--brown-mid);transition:all .2s;letter-spacing:.03em;}
+.tab-btn.active{background:var(--white);color:var(--gold);box-shadow:0 2px 12px var(--shadow);}
+.tab-btn:hover:not(.active){color:var(--brown);}
+
+/* CARD */
+.t-card{background:var(--white);border-radius:16px;padding:36px;box-shadow:0 4px 32px var(--shadow);border:1px solid rgba(184,137,42,.08);}
+@media(max-width:480px){.t-card{padding:24px 18px;}}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* DROP ZONE */
+.dropzone{border:2px dashed var(--gold-pale);border-radius:12px;padding:36px 24px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;margin-bottom:20px;}
+.dropzone:hover,.dropzone.drag-over{border-color:var(--gold);background:rgba(184,137,42,.04);}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.dropzone__icon{font-size:36px;margin-bottom:10px;}
+.dropzone__text{font-weight:700;color:var(--brown-mid);font-size:14px;margin-bottom:4px;}
+.dropzone__hint{font-size:12px;color:var(--brown-mid);opacity:.7;}
+
+/* FILE LIST */
+.file-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.file-item{background:var(--cream);border:1px solid var(--gold-pale);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:10px;}
+.file-item__order{background:var(--gold);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;}
+.file-item__info{flex:1;min-width:0;}
+.file-item__name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.file-item__meta{font-size:11px;color:var(--brown-mid);}
+.file-item__remove{background:none;border:none;color:var(--brown-mid);cursor:pointer;font-size:16px;flex-shrink:0;transition:color .2s;}
+.file-item__remove:hover{color:#C0392B;}
+.drag-handle{cursor:grab;color:var(--brown-mid);font-size:16px;flex-shrink:0;user-select:none;}
+
+/* SPLIT OPTIONS */
+.split-opts{margin-bottom:20px;}
+.t-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-mid);margin-bottom:8px;display:block;}
+.split-range-row{display:flex;gap:10px;align-items:center;margin-bottom:8px;}
+.split-range-row input[type=text]{flex:1;padding:10px 12px;border:1.5px solid var(--gold-pale);border-radius:8px;font-family:var(--body);font-size:14px;background:var(--cream);color:var(--brown-deep);outline:none;transition:border-color .2s;}
+.split-range-row input[type=text]:focus{border-color:var(--gold);}
+.split-range-row input[type=text]::placeholder{color:var(--brown-mid);opacity:.5;}
+.split-hint{font-size:12px;color:var(--brown-mid);margin-bottom:16px;}
+
+/* COMPRESS OPTIONS */
+.compress-opts{margin-bottom:20px;}
+.quality-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.quality-row input[type=range]{flex:1;accent-color:var(--gold);}
+.quality-val{font-weight:800;color:var(--gold);min-width:36px;}
+.compress-mode-note{font-size:12px;color:var(--brown-mid);margin-top:8px;line-height:1.6;}
+
+/* SIZE DISPLAY */
+.size-compare{display:none;background:var(--cream);border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:var(--brown);}
+.size-compare.visible{display:block;}
+.size-compare strong{color:var(--gold);}
+
+/* ACTIONS */
+.t-action{width:100%;padding:15px;background:var(--gold);color:#fff;border:none;border-radius:50px;font-family:var(--body);font-size:15px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s;box-shadow:0 4px 20px rgba(184,137,42,.32);}
+.t-action:hover:not(:disabled){background:var(--brown);transform:translateY(-1px);}
+.t-action:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+.t-progress{display:none;text-align:center;padding:28px 0;}
+.t-progress.visible{display:block;}
+.t-spinner{width:40px;height:40px;border:3px solid var(--gold-pale);border-top-color:var(--gold);border-radius:50%;animation:tspin .8s linear infinite;margin:0 auto 14px;}
+@keyframes tspin{to{transform:rotate(360deg)}}
+.t-progress__text{font-size:14px;color:var(--brown-mid);font-weight:600;}
+.t-result{display:none;text-align:center;padding:20px 0;}
+.t-result.visible{display:block;}
+.t-result__check{font-size:44px;margin-bottom:10px;}
+.t-result__title{font-family:var(--display);font-size:24px;font-weight:600;color:var(--brown-deep);margin-bottom:6px;}
+.t-result__sub{color:var(--brown-mid);font-size:13px;margin-bottom:20px;}
+.t-download{display:inline-block;padding:14px 32px;background:var(--gold);color:#fff;border-radius:50px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 20px rgba(184,137,42,.28);transition:all .2s;}
+.t-download:hover{background:var(--brown);}
+.t-reset{display:block;margin-top:14px;color:var(--brown-mid);font-size:13px;cursor:pointer;background:none;border:none;font-family:var(--body);text-decoration:underline;}
+.t-error{background:#FFF0F0;border:1px solid #F5C6C6;border-radius:8px;padding:13px 15px;font-size:13px;color:#8B2020;margin-bottom:14px;display:none;}
+.t-error.visible{display:block;}
+footer{background:#1C0E08;padding:28px;text-align:center;}
+.footer-copy{color:rgba(248,243,236,.45);font-size:12px;}
+.footer-copy a{color:rgba(240,222,184,.5);}
+</style>
+</head>
+<body>
+
+<nav class="t-nav">
+  <a href="../index.html" class="t-nav__logo">
+    <img src="../assets/images/logo-main.png" alt="Less Is More Gifts">
+  </a>
+  <div class="t-nav__links">
+    <a href="./index.html" class="t-nav__link">← All Tools</a>
+    <a href="../index.html" class="t-nav__link">Main Site</a>
+  </div>
+</nav>
+
+<main class="t-main">
+  <header class="t-header">
+    <p class="t-eyebrow">Free Tool · No upload · No signup</p>
+    <h1 class="t-h1">PDF Tools</h1>
+    <p class="t-sub">Merge, split, or compress PDF files entirely in your browser.</p>
+    <p class="t-privacy">🔒 Your files never leave your device</p>
+  </header>
+
+  <div class="t-card">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="merge">🔗 Merge</button>
+      <button class="tab-btn" data-tab="split">✂️ Split</button>
+      <button class="tab-btn" data-tab="compress">🗜 Compress</button>
+    </div>
+
+    <!-- ── MERGE ── -->
+    <div class="tab-panel active" id="tab-merge">
+      <div id="mergeError" class="t-error"></div>
+      <div class="dropzone" id="mergeDrop">
+        <input type="file" id="mergeInput" multiple accept=".pdf">
+        <div class="dropzone__icon">📑</div>
+        <p class="dropzone__text">Drop PDF files here or tap to browse</p>
+        <p class="dropzone__hint">Add multiple PDFs — drag to reorder</p>
+      </div>
+      <div class="file-list" id="mergeList"></div>
+      <button class="t-action" id="mergeBtn" disabled>Merge PDFs →</button>
+      <div class="t-progress" id="mergeProgress"><div class="t-spinner"></div><p class="t-progress__text">Merging PDFs…</p></div>
+      <div class="t-result" id="mergeResult">
+        <div class="t-result__check">✅</div>
+        <h2 class="t-result__title">Merged PDF ready!</h2>
+        <p class="t-result__sub" id="mergeSub"></p>
+        <a href="#" class="t-download" id="mergeDownload">⬇ Download Merged PDF</a>
+        <button class="t-reset" id="mergeReset">Start over</button>
+      </div>
+    </div>
+
+    <!-- ── SPLIT ── -->
+    <div class="tab-panel" id="tab-split">
+      <div id="splitError" class="t-error"></div>
+      <div class="dropzone" id="splitDrop">
+        <input type="file" id="splitInput" accept=".pdf">
+        <div class="dropzone__icon">✂️</div>
+        <p class="dropzone__text">Drop a PDF here or tap to browse</p>
+        <p class="dropzone__hint">One PDF at a time</p>
+      </div>
+      <div class="file-list" id="splitFileInfo"></div>
+      <div class="split-opts" id="splitOpts" style="display:none">
+        <span class="t-label">Page ranges to extract</span>
+        <div class="split-range-row">
+          <input type="text" id="splitRange" placeholder="e.g. 1-3, 5, 7-9  (leave blank to split every page)">
+        </div>
+        <p class="split-hint">Each range becomes a separate PDF. Separate ranges with commas.</p>
+      </div>
+      <button class="t-action" id="splitBtn" disabled>Split PDF →</button>
+      <div class="t-progress" id="splitProgress"><div class="t-spinner"></div><p class="t-progress__text" id="splitProgressText">Splitting PDF…</p></div>
+      <div class="t-result" id="splitResult">
+        <div class="t-result__check">✅</div>
+        <h2 class="t-result__title">Split complete!</h2>
+        <p class="t-result__sub" id="splitSub"></p>
+        <a href="#" class="t-download" id="splitDownload">⬇ Download</a>
+        <button class="t-reset" id="splitReset">Start over</button>
+      </div>
+    </div>
+
+    <!-- ── COMPRESS ── -->
+    <div class="tab-panel" id="tab-compress">
+      <div id="compressError" class="t-error"></div>
+      <div class="dropzone" id="compressDrop">
+        <input type="file" id="compressInput" accept=".pdf">
+        <div class="dropzone__icon">🗜</div>
+        <p class="dropzone__text">Drop a PDF here or tap to browse</p>
+        <p class="dropzone__hint">One PDF at a time</p>
+      </div>
+      <div class="file-list" id="compressFileInfo"></div>
+      <div class="compress-opts" id="compressOpts" style="display:none">
+        <span class="t-label">Compression level</span>
+        <div class="quality-row">
+          <span>Light</span>
+          <input type="range" id="qualityRange" min="40" max="90" value="70" step="5">
+          <span>Strong</span>
+          <span class="quality-val" id="qualityVal">70%</span>
+        </div>
+        <p class="compress-mode-note">⚠️ Strong compression renders pages as images — effective for image-heavy PDFs but makes text non-searchable. Light compression is lossless and preserves text.</p>
+      </div>
+      <div class="size-compare" id="sizeCompare"></div>
+      <button class="t-action" id="compressBtn" disabled>Compress PDF →</button>
+      <div class="t-progress" id="compressProgress">
+        <div class="t-spinner"></div>
+        <p class="t-progress__text" id="compressProgressText">Compressing…</p>
+      </div>
+      <div class="t-result" id="compressResult">
+        <div class="t-result__check">✅</div>
+        <h2 class="t-result__title">Compressed PDF ready!</h2>
+        <p class="t-result__sub" id="compressSub"></p>
+        <a href="#" class="t-download" id="compressDownload">⬇ Download Compressed PDF</a>
+        <button class="t-reset" id="compressReset">Start over</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Less Is More Personalized Designs · <a href="../index.html">Main Site</a></p>
+</footer>
+
+<script src="./shared.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // Set PDF.js worker
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  /* ── TAB SWITCHING ── */
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1048576).toFixed(1) + ' MB';
+  }
+  function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function showError(boxId, msg) {
+    var box = document.getElementById(boxId);
+    box.textContent = msg; box.classList.add('visible');
+    setTimeout(function(){ box.classList.remove('visible'); }, 6000);
+  }
+
+  function makeDownload(bytes, filename, linkEl, mimeType) {
+    var blob = new Blob([bytes], { type: mimeType || 'application/pdf' });
+    var url = URL.createObjectURL(blob);
+    linkEl.href = url;
+    linkEl.download = filename;
+    return blob.size;
+  }
+
+  /* ══════════════════════════════════════
+     MERGE
+  ══════════════════════════════════════ */
+  var mergeFiles = [];
+
+  function setupDrop(dropEl, inputEl, onFiles) {
+    dropEl.addEventListener('dragover', function(e){ e.preventDefault(); dropEl.classList.add('drag-over'); });
+    dropEl.addEventListener('dragleave', function(){ dropEl.classList.remove('drag-over'); });
+    dropEl.addEventListener('drop', function(e){ e.preventDefault(); dropEl.classList.remove('drag-over'); onFiles(e.dataTransfer.files); });
+    inputEl.addEventListener('change', function(){ onFiles(this.files); this.value=''; });
+  }
+
+  function renderMergeList() {
+    var list = document.getElementById('mergeList');
+    list.innerHTML = '';
+    mergeFiles.forEach(function(f, idx) {
+      var item = document.createElement('div');
+      item.className = 'file-item';
+      item.draggable = true;
+      item.dataset.idx = idx;
+      item.innerHTML =
+        '<span class="drag-handle" title="Drag to reorder">⠿</span>' +
+        '<div class="file-item__order">' + (idx+1) + '</div>' +
+        '<div class="file-item__info"><div class="file-item__name">' + escHtml(f.name) + '</div>' +
+        '<div class="file-item__meta">PDF · ' + formatSize(f.size) + '</div></div>' +
+        '<button class="file-item__remove" data-idx="' + idx + '">✕</button>';
+      list.appendChild(item);
+    });
+    document.getElementById('mergeBtn').disabled = mergeFiles.length < 2;
+    setupDragReorder(list, mergeFiles, renderMergeList);
+  }
+
+  setupDrop(document.getElementById('mergeDrop'), document.getElementById('mergeInput'), function(files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i].type === 'application/pdf') mergeFiles.push(files[i]);
+      else showError('mergeError', 'Only PDF files are accepted.');
+    }
+    renderMergeList();
+  });
+
+  document.getElementById('mergeList').addEventListener('click', function(e) {
+    var btn = e.target.closest('.file-item__remove');
+    if (!btn) return;
+    mergeFiles.splice(parseInt(btn.dataset.idx), 1);
+    renderMergeList();
+  });
+
+  function setVisible(ids, visible) {
+    ids.forEach(function(id){ document.getElementById(id).classList.toggle('visible', visible); });
+  }
+
+  document.getElementById('mergeBtn').addEventListener('click', async function() {
+    document.getElementById('mergeBtn').style.display = 'none';
+    document.getElementById('mergeDrop').style.display = 'none';
+    document.getElementById('mergeList').style.display = 'none';
+    document.getElementById('mergeProgress').classList.add('visible');
+    try {
+      var merged = await PDFLib.PDFDocument.create();
+      for (var i = 0; i < mergeFiles.length; i++) {
+        var bytes = await mergeFiles[i].arrayBuffer();
+        var pdf = await PDFLib.PDFDocument.load(bytes);
+        var pages = await merged.copyPages(pdf, pdf.getPageIndices());
+        pages.forEach(function(p){ merged.addPage(p); });
+      }
+      var out = await merged.save();
+      var sz = makeDownload(out, 'merged.pdf', document.getElementById('mergeDownload'));
+      document.getElementById('mergeSub').textContent = mergeFiles.length + ' PDFs merged · ' + merged.getPageCount() + ' total pages · ' + formatSize(sz);
+      document.getElementById('mergeProgress').classList.remove('visible');
+      document.getElementById('mergeResult').classList.add('visible');
+      setTimeout(showLeadCapture, 1200);
+    } catch(err) {
+      document.getElementById('mergeProgress').classList.remove('visible');
+      showError('mergeError', 'Error merging PDFs: ' + (err.message || 'Please check your files.'));
+      document.getElementById('mergeBtn').style.display = 'block';
+      document.getElementById('mergeDrop').style.display = 'block';
+      document.getElementById('mergeList').style.display = 'flex';
+    }
+  });
+
+  document.getElementById('mergeReset').addEventListener('click', function() {
+    mergeFiles = [];
+    renderMergeList();
+    document.getElementById('mergeBtn').style.display = 'block';
+    document.getElementById('mergeDrop').style.display = 'block';
+    document.getElementById('mergeList').style.display = 'flex';
+    document.getElementById('mergeResult').classList.remove('visible');
+  });
+
+  /* ══════════════════════════════════════
+     SPLIT
+  ══════════════════════════════════════ */
+  var splitFile = null;
+  var splitPageCount = 0;
+
+  setupDrop(document.getElementById('splitDrop'), document.getElementById('splitInput'), async function(files) {
+    var f = files[0];
+    if (!f || f.type !== 'application/pdf') { showError('splitError', 'Please upload a PDF file.'); return; }
+    splitFile = f;
+    var bytes = await f.arrayBuffer();
+    var pdf = await PDFLib.PDFDocument.load(bytes);
+    splitPageCount = pdf.getPageCount();
+    var info = document.getElementById('splitFileInfo');
+    info.innerHTML = '<div class="file-item"><div class="file-item__info"><div class="file-item__name">' + escHtml(f.name) + '</div><div class="file-item__meta">PDF · ' + splitPageCount + ' pages · ' + formatSize(f.size) + '</div></div></div>';
+    document.getElementById('splitOpts').style.display = 'block';
+    document.getElementById('splitBtn').disabled = false;
+    document.getElementById('splitRange').placeholder = 'e.g. 1-3, 5, 7-' + splitPageCount + ' (or blank = every page)';
+  });
+
+  function parseRanges(str, maxPage) {
+    if (!str.trim()) {
+      var all = [];
+      for (var i = 1; i <= maxPage; i++) all.push({ from: i, to: i });
+      return all;
+    }
+    var parts = str.split(',');
+    var ranges = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      var m = p.match(/^(\d+)(?:-(\d+))?$/);
+      if (!m) throw new Error('Invalid range: "' + p + '"');
+      var from = parseInt(m[1]);
+      var to = m[2] ? parseInt(m[2]) : from;
+      if (from < 1 || to > maxPage || from > to) throw new Error('Range ' + p + ' is out of bounds (1–' + maxPage + ')');
+      ranges.push({ from: from, to: to });
+    }
+    return ranges;
+  }
+
+  document.getElementById('splitBtn').addEventListener('click', async function() {
+    if (!splitFile) return;
+    var rangeStr = document.getElementById('splitRange').value;
+    var ranges;
+    try { ranges = parseRanges(rangeStr, splitPageCount); }
+    catch(e) { showError('splitError', e.message); return; }
+
+    document.getElementById('splitBtn').style.display = 'none';
+    document.getElementById('splitDrop').style.display = 'none';
+    document.getElementById('splitFileInfo').style.display = 'none';
+    document.getElementById('splitOpts').style.display = 'none';
+    document.getElementById('splitProgress').classList.add('visible');
+
+    try {
+      var srcBytes = await splitFile.arrayBuffer();
+      var srcPdf = await PDFLib.PDFDocument.load(srcBytes);
+      var results = [];
+
+      for (var i = 0; i < ranges.length; i++) {
+        document.getElementById('splitProgressText').textContent = 'Extracting range ' + (i+1) + ' of ' + ranges.length + '…';
+        var r = ranges[i];
+        var newPdf = await PDFLib.PDFDocument.create();
+        var indices = [];
+        for (var p = r.from - 1; p <= r.to - 1; p++) indices.push(p);
+        var copied = await newPdf.copyPages(srcPdf, indices);
+        copied.forEach(function(pg){ newPdf.addPage(pg); });
+        var outBytes = await newPdf.save();
+        var name = ranges.length === 1 ? 'pages-' + r.from + '-' + r.to + '.pdf' :
+          'part-' + (i+1) + '-pages-' + r.from + (r.from !== r.to ? '-' + r.to : '') + '.pdf';
+        results.push({ name: name, bytes: outBytes });
+      }
+
+      var dlLink = document.getElementById('splitDownload');
+      var dlSub = document.getElementById('splitSub');
+
+      if (results.length === 1) {
+        var sz = makeDownload(results[0].bytes, results[0].name, dlLink);
+        dlSub.textContent = 'Pages ' + ranges[0].from + '–' + ranges[0].to + ' · ' + formatSize(sz);
+      } else {
+        // Zip multiple files
+        document.getElementById('splitProgressText').textContent = 'Creating ZIP…';
+        var zip = new JSZip();
+        results.forEach(function(r){ zip.file(r.name, r.bytes); });
+        var zipBlob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+        var zipUrl = URL.createObjectURL(zipBlob);
+        dlLink.href = zipUrl;
+        dlLink.download = 'split-pdfs.zip';
+        dlSub.textContent = results.length + ' PDFs created · ' + formatSize(zipBlob.size) + ' (ZIP)';
+      }
+
+      document.getElementById('splitProgress').classList.remove('visible');
+      document.getElementById('splitResult').classList.add('visible');
+      setTimeout(showLeadCapture, 1200);
+    } catch(err) {
+      document.getElementById('splitProgress').classList.remove('visible');
+      showError('splitError', 'Error splitting PDF: ' + (err.message || 'Please try again.'));
+      document.getElementById('splitBtn').style.display = 'block';
+      document.getElementById('splitDrop').style.display = 'block';
+      document.getElementById('splitFileInfo').style.display = 'flex';
+      document.getElementById('splitOpts').style.display = 'block';
+    }
+  });
+
+  document.getElementById('splitReset').addEventListener('click', function() {
+    splitFile = null; splitPageCount = 0;
+    document.getElementById('splitFileInfo').innerHTML = '';
+    document.getElementById('splitFileInfo').style.display = 'flex';
+    document.getElementById('splitOpts').style.display = 'none';
+    document.getElementById('splitBtn').disabled = true;
+    document.getElementById('splitBtn').style.display = 'block';
+    document.getElementById('splitDrop').style.display = 'block';
+    document.getElementById('splitResult').classList.remove('visible');
+    document.getElementById('splitRange').value = '';
+  });
+
+  /* ══════════════════════════════════════
+     COMPRESS
+  ══════════════════════════════════════ */
+  var compressFile = null;
+
+  var qualityRange = document.getElementById('qualityRange');
+  var qualityVal   = document.getElementById('qualityVal');
+  qualityRange.addEventListener('input', function(){ qualityVal.textContent = qualityRange.value + '%'; });
+
+  setupDrop(document.getElementById('compressDrop'), document.getElementById('compressInput'), function(files) {
+    var f = files[0];
+    if (!f || f.type !== 'application/pdf') { showError('compressError', 'Please upload a PDF file.'); return; }
+    compressFile = f;
+    var info = document.getElementById('compressFileInfo');
+    info.innerHTML = '<div class="file-item"><div class="file-item__info"><div class="file-item__name">' + escHtml(f.name) + '</div><div class="file-item__meta">PDF · ' + formatSize(f.size) + '</div></div></div>';
+    document.getElementById('compressOpts').style.display = 'block';
+    document.getElementById('compressBtn').disabled = false;
+  });
+
+  document.getElementById('compressBtn').addEventListener('click', async function() {
+    if (!compressFile) return;
+    var quality = parseInt(qualityRange.value) / 100;
+    var isLossy = quality < 0.85;
+
+    document.getElementById('compressBtn').style.display = 'none';
+    document.getElementById('compressDrop').style.display = 'none';
+    document.getElementById('compressFileInfo').style.display = 'none';
+    document.getElementById('compressOpts').style.display = 'none';
+    document.getElementById('compressProgress').classList.add('visible');
+
+    try {
+      var srcBytes = await compressFile.arrayBuffer();
+      var originalSize = compressFile.size;
+      var outBytes;
+
+      if (!isLossy) {
+        // Lossless: pdf-lib re-serialization
+        document.getElementById('compressProgressText').textContent = 'Optimizing PDF structure…';
+        var pdf = await PDFLib.PDFDocument.load(srcBytes);
+        outBytes = await pdf.save({ useObjectStreams: true });
+      } else {
+        // Lossy: render each page to canvas at lower quality
+        var pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(srcBytes) }).promise;
+        var pageCount = pdfDoc.numPages;
+        var newPdf = await PDFLib.PDFDocument.create();
+        var scale = quality > 0.7 ? 1.0 : 0.8;
+
+        for (var i = 1; i <= pageCount; i++) {
+          document.getElementById('compressProgressText').textContent = 'Compressing page ' + i + ' of ' + pageCount + '…';
+          var page = await pdfDoc.getPage(i);
+          var viewport = page.getViewport({ scale: scale });
+          var canvas = document.createElement('canvas');
+          canvas.width = viewport.width; canvas.height = viewport.height;
+          var ctx = canvas.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          var imgDataUrl = canvas.toDataURL('image/jpeg', quality);
+          var imgB64 = imgDataUrl.split(',')[1];
+          var imgBin = atob(imgB64);
+          var imgArr = new Uint8Array(imgBin.length);
+          for (var j = 0; j < imgBin.length; j++) imgArr[j] = imgBin.charCodeAt(j);
+          var embeddedImg = await newPdf.embedJpeg(imgArr);
+          var newPage = newPdf.addPage([viewport.width, viewport.height]);
+          newPage.drawImage(embeddedImg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+        }
+        outBytes = await newPdf.save();
+      }
+
+      var blob = new Blob([outBytes], { type: 'application/pdf' });
+      var reduction = Math.round((1 - blob.size / originalSize) * 100);
+      var dlLink = document.getElementById('compressDownload');
+      var url = URL.createObjectURL(blob);
+      dlLink.href = url;
+      dlLink.download = 'compressed.pdf';
+
+      var sub = isLossy
+        ? (reduction > 0 ? '↓ ' + reduction + '% smaller' : 'PDF re-encoded') + ' · ' + formatSize(originalSize) + ' → ' + formatSize(blob.size) + ' · Note: text is now image-based'
+        : (reduction > 0 ? '↓ ' + reduction + '% smaller' : 'Already optimized') + ' · ' + formatSize(originalSize) + ' → ' + formatSize(blob.size);
+      document.getElementById('compressSub').textContent = sub;
+
+      document.getElementById('compressProgress').classList.remove('visible');
+      document.getElementById('compressResult').classList.add('visible');
+      setTimeout(showLeadCapture, 1200);
+    } catch(err) {
+      document.getElementById('compressProgress').classList.remove('visible');
+      showError('compressError', 'Error compressing: ' + (err.message || 'Try a different file.'));
+      document.getElementById('compressBtn').style.display = 'block';
+      document.getElementById('compressDrop').style.display = 'block';
+      document.getElementById('compressFileInfo').style.display = 'flex';
+      document.getElementById('compressOpts').style.display = 'block';
+    }
+  });
+
+  document.getElementById('compressReset').addEventListener('click', function() {
+    compressFile = null;
+    document.getElementById('compressFileInfo').innerHTML = '';
+    document.getElementById('compressFileInfo').style.display = 'flex';
+    document.getElementById('compressOpts').style.display = 'none';
+    document.getElementById('compressBtn').disabled = true;
+    document.getElementById('compressBtn').style.display = 'block';
+    document.getElementById('compressDrop').style.display = 'block';
+    document.getElementById('compressResult').classList.remove('visible');
+  });
+
+  /* ── DRAG REORDER (merge only) ── */
+  function setupDragReorder(listEl, arr, rerender) {
+    var dragIdx = null;
+    listEl.querySelectorAll('.file-item').forEach(function(item) {
+      item.addEventListener('dragstart', function(){ dragIdx = parseInt(item.dataset.idx); item.style.opacity = '.4'; });
+      item.addEventListener('dragend', function(){ item.style.opacity = '1'; });
+      item.addEventListener('dragover', function(e){ e.preventDefault(); });
+      item.addEventListener('drop', function(e){
+        e.preventDefault();
+        var toIdx = parseInt(item.dataset.idx);
+        if (dragIdx === null || dragIdx === toIdx) return;
+        var moved = arr.splice(dragIdx, 1)[0];
+        arr.splice(toIdx, 0, moved);
+        rerender();
+      });
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

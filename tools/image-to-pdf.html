@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Image to PDF Converter Online — Less Is More</title>
+<meta name="description" content="Convert JPG, PNG, and Word (.docx) files to PDF for free. Combine multiple files into one PDF. Runs entirely in your browser — no upload to any server.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.lessismoreph.online/tools/image-to-pdf.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- jsPDF -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<!-- mammoth (DOCX → HTML) -->
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<!-- html2canvas (render HTML to canvas) -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{
+  --cream:#F8F3EC;--cream-deep:#EFE8DA;--white:#FFFDF9;
+  --brown-deep:#2C1810;--brown:#5C3D2E;--brown-mid:#8B6355;
+  --gold:#B8892A;--gold-light:#D4A853;--gold-pale:#F0DEB8;
+  --shadow:rgba(44,24,16,.12);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Nunito',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--cream);color:var(--brown-deep);font-family:var(--body);font-size:16px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* NAV */
+.t-nav{background:var(--white);border-bottom:1px solid var(--gold-pale);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px var(--shadow);}
+.t-nav__logo img{height:68px;width:auto;}
+.t-nav__links{display:flex;align-items:center;gap:20px;}
+.t-nav__link{font-size:13px;font-weight:700;color:var(--brown-mid);letter-spacing:.05em;transition:color .2s;}
+.t-nav__link:hover{color:var(--gold);}
+
+/* MAIN */
+.t-main{max-width:700px;margin:0 auto;padding:52px 24px 80px;}
+
+/* HEADER */
+.t-header{text-align:center;margin-bottom:40px;}
+.t-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.t-h1{font-family:var(--display);font-size:clamp(28px,5vw,44px);font-weight:300;color:var(--brown-deep);line-height:1.1;margin-bottom:12px;}
+.t-sub{color:var(--brown-mid);font-size:15px;line-height:1.7;}
+.t-privacy{margin-top:10px;font-size:12px;color:var(--brown-mid);}
+
+/* CARD */
+.t-card{background:var(--white);border-radius:16px;padding:36px;box-shadow:0 4px 32px var(--shadow);border:1px solid rgba(184,137,42,.08);}
+@media(max-width:480px){.t-card{padding:24px 18px;}}
+
+/* DROP ZONE */
+.dropzone{border:2px dashed var(--gold-pale);border-radius:12px;padding:40px 24px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;margin-bottom:24px;}
+.dropzone:hover,.dropzone.drag-over{border-color:var(--gold);background:rgba(184,137,42,.04);}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.dropzone__icon{font-size:40px;margin-bottom:12px;}
+.dropzone__text{font-weight:700;color:var(--brown-mid);font-size:15px;margin-bottom:6px;}
+.dropzone__hint{font-size:13px;color:var(--brown-mid);opacity:.7;}
+.dropzone__types{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:.8;}
+
+/* FILE LIST */
+.file-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.file-item{background:var(--cream);border:1px solid var(--gold-pale);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;}
+.file-item__icon{font-size:22px;flex-shrink:0;}
+.file-item__info{flex:1;min-width:0;}
+.file-item__name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--brown-deep);}
+.file-item__meta{font-size:12px;color:var(--brown-mid);}
+.file-item__remove{background:none;border:none;color:var(--brown-mid);cursor:pointer;font-size:18px;padding:4px;line-height:1;border-radius:4px;transition:color .2s;flex-shrink:0;}
+.file-item__remove:hover{color:#C0392B;}
+.file-item__order{background:var(--gold);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+
+/* OPTIONS */
+.t-options{margin-bottom:24px;}
+.t-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-mid);margin-bottom:10px;display:block;}
+.t-radio-group{display:flex;gap:12px;flex-wrap:wrap;}
+.t-radio{display:flex;align-items:center;gap:7px;cursor:pointer;}
+.t-radio input{accent-color:var(--gold);width:16px;height:16px;}
+.t-radio span{font-size:14px;font-weight:600;}
+
+/* DOCX WARNING */
+.docx-note{background:#FFF8E7;border:1px solid var(--gold-pale);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--brown);line-height:1.6;margin-bottom:20px;display:none;}
+.docx-note.visible{display:block;}
+
+/* ACTIONS */
+.t-action{width:100%;padding:16px;background:var(--gold);color:#fff;border:none;border-radius:50px;font-family:var(--body);font-size:16px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s;box-shadow:0 4px 20px rgba(184,137,42,.32);}
+.t-action:hover:not(:disabled){background:var(--brown);transform:translateY(-2px);}
+.t-action:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* PROGRESS */
+.t-progress{display:none;text-align:center;padding:32px 0;}
+.t-progress.visible{display:block;}
+.t-spinner{width:44px;height:44px;border:3px solid var(--gold-pale);border-top-color:var(--gold);border-radius:50%;animation:tspin .8s linear infinite;margin:0 auto 16px;}
+@keyframes tspin{to{transform:rotate(360deg)}}
+.t-progress__text{font-size:15px;color:var(--brown-mid);font-weight:600;}
+
+/* RESULT */
+.t-result{display:none;text-align:center;padding:24px 0;}
+.t-result.visible{display:block;}
+.t-result__check{font-size:48px;margin-bottom:12px;}
+.t-result__title{font-family:var(--display);font-size:26px;font-weight:600;color:var(--brown-deep);margin-bottom:8px;}
+.t-result__sub{color:var(--brown-mid);font-size:14px;margin-bottom:24px;}
+.t-download{display:inline-block;padding:15px 36px;background:var(--gold);color:#fff;border-radius:50px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 4px 20px rgba(184,137,42,.32);transition:all .2s;}
+.t-download:hover{background:var(--brown);transform:translateY(-2px);}
+.t-reset{display:block;margin-top:16px;color:var(--brown-mid);font-size:13px;cursor:pointer;background:none;border:none;font-family:var(--body);text-decoration:underline;}
+
+/* ERROR */
+.t-error{background:#FFF0F0;border:1px solid #F5C6C6;border-radius:8px;padding:14px 16px;font-size:14px;color:#8B2020;line-height:1.6;margin-bottom:16px;display:none;}
+.t-error.visible{display:block;}
+
+/* FOOTER */
+footer{background:#1C0E08;padding:28px;text-align:center;}
+.footer-copy{color:rgba(248,243,236,.45);font-size:12px;}
+.footer-copy a{color:rgba(240,222,184,.5);}
+</style>
+</head>
+<body>
+
+<nav class="t-nav">
+  <a href="../index.html" class="t-nav__logo">
+    <img src="../assets/images/logo-main.png" alt="Less Is More Gifts">
+  </a>
+  <div class="t-nav__links">
+    <a href="./index.html" class="t-nav__link">← All Tools</a>
+    <a href="../index.html" class="t-nav__link">Main Site</a>
+  </div>
+</nav>
+
+<main class="t-main">
+  <header class="t-header">
+    <p class="t-eyebrow">Free Tool · No upload · No signup</p>
+    <h1 class="t-h1">Image & Document to PDF</h1>
+    <p class="t-sub">Convert JPG, PNG, and Word files into a single PDF. All processing happens in your browser.</p>
+    <p class="t-privacy">🔒 Your files never leave your device</p>
+  </header>
+
+  <div class="t-card">
+    <div id="errorBox" class="t-error"></div>
+
+    <!-- Drop Zone -->
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.docx">
+      <div class="dropzone__icon">📂</div>
+      <p class="dropzone__text">Drop files here or tap to browse</p>
+      <p class="dropzone__hint">Add multiple files — they'll be merged in order</p>
+      <p class="dropzone__types">JPG · PNG · DOCX (Word)</p>
+    </div>
+
+    <!-- File List -->
+    <div class="file-list" id="fileList"></div>
+
+    <!-- DOCX note -->
+    <div class="docx-note" id="docxNote">
+      ℹ️ <strong>Word (.docx) note:</strong> The PDF will capture your document's appearance as an image. Complex layouts, columns, and custom fonts may not render perfectly — this is a known limitation of all browser-based DOCX converters.
+    </div>
+
+    <!-- Options -->
+    <div class="t-options" id="optionsArea">
+      <span class="t-label">Page size</span>
+      <div class="t-radio-group">
+        <label class="t-radio"><input type="radio" name="pageSize" value="a4" checked><span>A4 (standard)</span></label>
+        <label class="t-radio"><input type="radio" name="pageSize" value="letter"><span>Letter (US)</span></label>
+        <label class="t-radio"><input type="radio" name="pageSize" value="fit"><span>Fit to image</span></label>
+      </div>
+    </div>
+
+    <!-- Convert button -->
+    <button class="t-action" id="convertBtn" disabled>Convert to PDF →</button>
+
+    <!-- Progress -->
+    <div class="t-progress" id="progressArea">
+      <div class="t-spinner"></div>
+      <p class="t-progress__text" id="progressText">Preparing…</p>
+    </div>
+
+    <!-- Result -->
+    <div class="t-result" id="resultArea">
+      <div class="t-result__check">✅</div>
+      <h2 class="t-result__title">Your PDF is ready!</h2>
+      <p class="t-result__sub" id="resultSub"></p>
+      <a href="#" class="t-download" id="downloadLink">⬇ Download PDF</a>
+      <button class="t-reset" id="resetBtn">Convert another file</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© 2026 Less Is More Personalized Designs · <a href="../index.html">Main Site</a></p>
+</footer>
+
+<script src="./shared.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var files = [];
+  var fileInput  = document.getElementById('fileInput');
+  var dropzone   = document.getElementById('dropzone');
+  var fileList   = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var progressArea = document.getElementById('progressArea');
+  var progressText = document.getElementById('progressText');
+  var resultArea = document.getElementById('resultArea');
+  var resultSub  = document.getElementById('resultSub');
+  var downloadLink = document.getElementById('downloadLink');
+  var resetBtn   = document.getElementById('resetBtn');
+  var errorBox   = document.getElementById('errorBox');
+  var docxNote   = document.getElementById('docxNote');
+  var optionsArea = document.getElementById('optionsArea');
+
+  var ALLOWED = ['image/jpeg','image/png','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+  var EXT_MAP = { 'image/jpeg':'JPG', 'image/png':'PNG', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'DOCX' };
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1048576).toFixed(1) + ' MB';
+  }
+
+  function getFileIcon(type) {
+    if (type === 'image/jpeg' || type === 'image/png') return '🖼';
+    if (type.includes('word')) return '📝';
+    return '📄';
+  }
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add('visible');
+    setTimeout(function(){ errorBox.classList.remove('visible'); }, 5000);
+  }
+
+  function addFiles(newFiles) {
+    for (var i = 0; i < newFiles.length; i++) {
+      var f = newFiles[i];
+      if (!ALLOWED.includes(f.type)) {
+        showError('Unsupported file: ' + f.name + '. Please use JPG, PNG, or DOCX files only.');
+        continue;
+      }
+      files.push(f);
+    }
+    renderFileList();
+  }
+
+  function renderFileList() {
+    fileList.innerHTML = '';
+    var hasDocx = false;
+    files.forEach(function(f, idx) {
+      if (f.type.includes('word')) hasDocx = true;
+      var item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML =
+        '<div class="file-item__order">' + (idx+1) + '</div>' +
+        '<div class="file-item__icon">' + getFileIcon(f.type) + '</div>' +
+        '<div class="file-item__info">' +
+          '<div class="file-item__name">' + escHtml(f.name) + '</div>' +
+          '<div class="file-item__meta">' + EXT_MAP[f.type] + ' · ' + formatSize(f.size) + '</div>' +
+        '</div>' +
+        '<button class="file-item__remove" data-idx="' + idx + '" aria-label="Remove">✕</button>';
+      fileList.appendChild(item);
+    });
+    docxNote.classList.toggle('visible', hasDocx);
+    convertBtn.disabled = files.length === 0;
+    optionsArea.style.display = files.length ? 'block' : 'none';
+  }
+
+  fileList.addEventListener('click', function(e) {
+    var btn = e.target.closest('.file-item__remove');
+    if (!btn) return;
+    files.splice(parseInt(btn.dataset.idx), 1);
+    renderFileList();
+  });
+
+  // Drag and drop
+  dropzone.addEventListener('dragover', function(e){ e.preventDefault(); dropzone.classList.add('drag-over'); });
+  dropzone.addEventListener('dragleave', function(){ dropzone.classList.remove('drag-over'); });
+  dropzone.addEventListener('drop', function(e){
+    e.preventDefault(); dropzone.classList.remove('drag-over');
+    addFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function(){ addFiles(this.files); this.value=''; });
+
+  function setProgress(text) { progressText.textContent = text; }
+
+  function showPhase(phase) {
+    dropzone.style.display   = phase === 'upload'   ? 'block' : 'none';
+    fileList.style.display   = phase === 'upload'   ? 'flex'  : 'none';
+    docxNote.style.display   = phase === 'upload' && docxNote.classList.contains('visible') ? 'block' : 'none';
+    optionsArea.style.display= phase === 'upload'   ? 'block' : 'none';
+    convertBtn.style.display = phase === 'upload'   ? 'block' : 'none';
+    progressArea.classList.toggle('visible', phase === 'progress');
+    resultArea.classList.toggle('visible',   phase === 'result');
+  }
+
+  function loadImageAsDataUrl(file) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload  = function(e){ resolve(e.target.result); };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadImageElement(dataUrl) {
+    return new Promise(function(resolve) {
+      var img = new Image();
+      img.onload = function(){ resolve(img); };
+      img.src = dataUrl;
+    });
+  }
+
+  function convertDocxToHtmlCanvas(file) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        mammoth.convertToHtml({ arrayBuffer: e.target.result }).then(function(result) {
+          var container = document.createElement('div');
+          container.style.cssText = 'position:fixed;left:-9999px;top:0;width:794px;padding:40px;background:#fff;font-family:Arial,sans-serif;font-size:13px;line-height:1.6;color:#000;';
+          container.innerHTML = result.value;
+          document.body.appendChild(container);
+          html2canvas(container, { scale: 1.5, useCORS: true, backgroundColor: '#ffffff' }).then(function(canvas) {
+            document.body.removeChild(container);
+            resolve(canvas);
+          }).catch(function(err){ document.body.removeChild(container); reject(err); });
+        }).catch(reject);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  convertBtn.addEventListener('click', async function() {
+    if (!files.length) return;
+    showPhase('progress');
+
+    var pageSize = document.querySelector('input[name="pageSize"]:checked').value;
+    var { jsPDF } = window.jspdf;
+
+    var doc = null;
+    var firstPage = true;
+
+    try {
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        setProgress('Processing file ' + (i+1) + ' of ' + files.length + '…');
+        await new Promise(function(r){ setTimeout(r, 30); }); // let UI update
+
+        if (f.type === 'image/jpeg' || f.type === 'image/png') {
+          var dataUrl = await loadImageAsDataUrl(f);
+          var img = await loadImageElement(dataUrl);
+
+          var imgW = img.naturalWidth;
+          var imgH = img.naturalHeight;
+
+          var orientation = imgW > imgH ? 'landscape' : 'portrait';
+          var fmt = pageSize === 'fit' ? [imgW * 0.75, imgH * 0.75] : pageSize;
+
+          if (!doc) {
+            doc = new jsPDF({ orientation: pageSize === 'fit' ? orientation : 'portrait', unit: 'pt', format: fmt });
+          } else {
+            doc.addPage(pageSize === 'fit' ? fmt : pageSize, pageSize === 'fit' ? orientation : 'portrait');
+          }
+
+          var pW = doc.internal.pageSize.getWidth();
+          var pH = doc.internal.pageSize.getHeight();
+          var ratio = Math.min(pW / imgW, pH / imgH);
+          var dw = imgW * ratio;
+          var dh = imgH * ratio;
+          var dx = (pW - dw) / 2;
+          var dy = (pH - dh) / 2;
+          doc.addImage(dataUrl, f.type === 'image/png' ? 'PNG' : 'JPEG', dx, dy, dw, dh);
+
+        } else if (f.type.includes('word')) {
+          setProgress('Converting Word document… this may take a moment');
+          var canvas = await convertDocxToHtmlCanvas(f);
+          var cW = canvas.width;
+          var cH = canvas.height;
+          var imgDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+          var fmt2 = pageSize === 'fit' ? [cW * 0.75, cH * 0.75] : pageSize;
+          if (!doc) {
+            doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: fmt2 });
+          } else {
+            doc.addPage(fmt2, 'portrait');
+          }
+          var pW2 = doc.internal.pageSize.getWidth();
+          var pH2 = doc.internal.pageSize.getHeight();
+          var ratio2 = Math.min(pW2 / cW, pH2 / cH);
+          var dw2 = cW * ratio2;
+          var dh2 = cH * ratio2;
+          doc.addImage(imgDataUrl, 'JPEG', (pW2-dw2)/2, (pH2-dh2)/2, dw2, dh2);
+        }
+      }
+
+      setProgress('Generating PDF…');
+      await new Promise(function(r){ setTimeout(r, 50); });
+
+      var pdfBlob = doc.output('blob');
+      var url = URL.createObjectURL(pdfBlob);
+      downloadLink.href = url;
+      downloadLink.download = 'less-is-more-converted.pdf';
+      resultSub.textContent = files.length + ' file' + (files.length > 1 ? 's' : '') + ' converted · ' + formatSize(pdfBlob.size);
+      showPhase('result');
+      setTimeout(showLeadCapture, 1200);
+
+    } catch(err) {
+      console.error(err);
+      showPhase('upload');
+      showError('Something went wrong: ' + (err.message || 'Unknown error. Please try a different file.'));
+    }
+  });
+
+  resetBtn.addEventListener('click', function() {
+    files = [];
+    renderFileList();
+    showPhase('upload');
+  });
+
+  function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // init
+  showPhase('upload');
+  optionsArea.style.display = 'none';
+  renderFileList();
+})();
+</script>
+</body>
+</html>
