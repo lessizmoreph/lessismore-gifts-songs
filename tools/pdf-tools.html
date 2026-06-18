@@ -6,16 +6,64 @@
 <title>Free PDF Tools — Merge, Split & Compress Online | Less Is More</title>
 <meta name="description" content="Merge multiple PDFs into one, split a PDF into pages, or compress a PDF to reduce file size — all free and entirely in your browser. No upload to any server.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.lessismoreph.online/tools/pdf-tools.html">
+<link rel="canonical" href="https://www.lessismoreph.online/tools/pdf-tools">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.lessismoreph.online/tools/pdf-tools">
+<meta property="og:title" content="Free PDF Tools — Merge, Split & Compress Online | Less Is More">
+<meta property="og:description" content="Merge multiple PDFs into one, split a PDF into pages, or compress a PDF to reduce file size — all free and entirely in your browser. No upload to any server.">
+<meta property="og:image" content="https://www.lessismoreph.online/assets/images/hero-family.jpg">
+<meta property="og:locale" content="en_PH">
+<meta property="og:site_name" content="Less Is More Gifts">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free PDF Tools — Merge, Split & Compress Online | Less Is More">
+<meta name="twitter:description" content="Merge, split, or compress PDFs free. No signup, no server upload — runs in your browser.">
+<meta name="twitter:image" content="https://www.lessismoreph.online/assets/images/hero-family.jpg">
+<!-- Geo -->
+<meta name="geo.region" content="PH">
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.lessismoreph.online/tools/pdf-tools#app",
+      "name": "Free PDF Tools — Merge, Split & Compress",
+      "description": "Merge multiple PDFs into one, split a PDF into pages or ranges, or compress a PDF to reduce file size — all free and entirely in your browser.",
+      "url": "https://www.lessismoreph.online/tools/pdf-tools",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "featureList": ["Merge multiple PDFs into one", "Split PDF by page range", "Compress PDF file size", "Download split PDFs as ZIP", "No file upload — 100% private"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PHP" },
+      "provider": { "@id": "https://www.lessismoreph.online/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.lessismoreph.online/tools/pdf-tools#webpage",
+      "url": "https://www.lessismoreph.online/tools/pdf-tools",
+      "name": "Free PDF Tools — Merge, Split & Compress Online | Less Is More",
+      "description": "Merge multiple PDFs into one, split a PDF into pages, or compress a PDF to reduce file size — all free and entirely in your browser.",
+      "isPartOf": { "@id": "https://www.lessismoreph.online/#website" },
+      "breadcrumb": { "@id": "https://www.lessismoreph.online/tools/pdf-tools#breadcrumb" },
+      "inLanguage": "en-PH"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.lessismoreph.online/tools/pdf-tools#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lessismoreph.online/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://www.lessismoreph.online/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "PDF Tools" }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<!-- pdf-lib -->
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<!-- PDF.js (for compress/render) -->
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<!-- JSZip (for split → multiple files) -->
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 :root{
   --cream:#F8F3EC;--cream-deep:#EFE8DA;--white:#FFFDF9;
@@ -234,6 +282,10 @@ footer{background:#1C0E08;padding:28px;text-align:center;}
   <p class="footer-copy">© 2026 Less Is More Personalized Designs · <a href="../index.html">Main Site</a></p>
 </footer>
 
+<!-- CDN libs loaded here (non-render-blocking) -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="./shared.js"></script>
 <script>
 (function () {
