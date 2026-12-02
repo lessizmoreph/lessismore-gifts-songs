@@ -409,9 +409,9 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
         <p class="order-id-label">Your Order ID</p>
         <div class="order-id-box">
           <span class="order-id-code" id="orderIdDisplay">—</span>
-          <button class="copy-btn" id="copyBtn" onclick="copyOrderId()">Copy</button>
+          <button class="copy-btn" id="copyBtn" onclick="copyOrderId()">Copy Order</button>
         </div>
-        <p class="order-id-hint">📋 Send this ID to us on Facebook Messenger so we can match your order and begin creating your song. We'll confirm within 24 hours!</p>
+        <p class="order-id-hint">📋 Tap <strong>Copy Order</strong> — it copies your Order ID <em>and</em> all your order details. Then paste it to us on Facebook Messenger so we can begin creating your song. We'll confirm within 24 hours!</p>
       </div>
 
       <a href="https://www.facebook.com/share/1F7CRmAGyp/" target="_blank" rel="noopener" class="fb-action-btn">
@@ -646,22 +646,46 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     return 'LIM-' + yy + mm + dd + '-' + rand;
   }
 
+  /* Full order as plain text: Order ID + every detail, ready to paste into Messenger */
+  function buildOrderText(orderId) {
+    return [
+      '🎵 LESS IS MORE GIFTS — NEW SONG ORDER',
+      'Order ID: ' + orderId,
+      '',
+      'Name: '     + answers.name,
+      'Email: '    + answers.email,
+      'Occasion: ' + answers.occasion,
+      'Style: '    + answers.style,
+      'Package: '  + answers.package,
+      'For: '      + answers.recipient,
+      '',
+      'Story:',
+      answers.story,
+      '',
+      'Notes: ' + answers.notes,
+      'Photos / Files: ' + (answers.photos || 'N/A')
+    ].join('\n');
+  }
+
   window.copyOrderId = function () {
-    var code = document.getElementById('orderIdDisplay').textContent;
+    var code = buildOrderText(document.getElementById('orderIdDisplay').textContent);
     var btn  = document.getElementById('copyBtn');
     function onCopied() {
       btn.textContent = '✓ Copied!';
       btn.classList.add('copied');
-      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2500);
+      setTimeout(function () { btn.textContent = 'Copy Order'; btn.classList.remove('copied'); }, 2500);
     }
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(code).then(onCopied).catch(function () {});
-    } else {
+    function fallbackCopy() {
       var ta = document.createElement('textarea');
       ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); onCopied(); } catch(e) {}
+      try { if (document.execCommand('copy')) onCopied(); } catch(e) {}
       document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(onCopied).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
   };
 
