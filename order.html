@@ -117,6 +117,10 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
 /* ── NOTICE ── */
 .notice { background: linear-gradient(135deg,#FDF8F0,#F8F3EC); border: 1.5px solid var(--gold-pale); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 28px; font-size: 14px; color: var(--brown); }
 .notice span:first-child { font-size: 22px; flex-shrink: 0; }
+.send-error { background: #FDECEA; border: 1.5px solid #E0A39B; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; color: #7A2018; }
+.send-error[hidden] { display: none; }
+.send-error strong { display: block; margin-bottom: 4px; }
+.send-error a { color: #7A2018; font-weight: 700; }
 
 /* ── BUTTONS ── */
 .step-nav { display: flex; gap: 12px; margin-top: 12px; }
@@ -383,6 +387,10 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
     <div class="notice">
       <span>💳</span>
       <span><strong>No payment now.</strong> We'll send you the finished song — you pay only after you hear it and love it.</span>
+    </div>
+    <div class="send-error" id="sendError" role="alert" hidden>
+      <strong>⚠️ We couldn't send your order.</strong>
+      <span>Please check your internet connection and tap <em>Confirm &amp; Send Order</em> again. Still not working? <a href="https://www.facebook.com/share/1F7CRmAGyp/" target="_blank" rel="noopener">Message us on Facebook</a> and we'll take your order there.</span>
     </div>
     <div class="step-nav">
       <button class="btn-back" onclick="goToStep(4); showFormVariant()">← Edit</button>
@@ -660,10 +668,32 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
   /* ── Submit ── */
   window.submitOrder = function () {
     var btn = document.getElementById('submitBtn');
+    var errBox = document.getElementById('sendError');
+    var label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending…';
+    errBox.hidden = true;
     var orderId = generateOrderId();
+
+    function showSuccess() {
+      document.getElementById('panel-5').classList.remove('active');
+      document.getElementById('panel-success').classList.add('active');
+      document.getElementById('orderIdDisplay').textContent = orderId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showFailure() {
+      btn.disabled = false; btn.textContent = label;
+      errBox.hidden = false;
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* Only show the Order ID once FormSubmit confirms it accepted the order.
+       Give up after 25s so a bad connection never leaves the button stuck. */
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+
     fetch('https://formsubmit.co/ajax/lessizmore.ph@gmail.com', {
       method: 'POST',
+      signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject:  '[' + orderId + '] New Song Order — ' + answers.occasion,
@@ -679,11 +709,16 @@ body { background: var(--cream); color: var(--brown-deep); font-family: var(--bo
         Notes:     answers.notes,
         Photos:    answers.photos || 'N/A',
       })
-    }).catch(function () {});
-    document.getElementById('panel-5').classList.remove('active');
-    document.getElementById('panel-success').classList.add('active');
-    document.getElementById('orderIdDisplay').textContent = orderId;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).then(function (res) {
+      return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      var accepted = r.ok && r.data && (r.data.success === true || r.data.success === 'true');
+      if (accepted) { showSuccess(); } else { showFailure(); }
+    }).catch(function () {
+      clearTimeout(timer);
+      showFailure();
+    });
   };
 
 })();
