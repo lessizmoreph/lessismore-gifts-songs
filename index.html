@@ -40,7 +40,7 @@
       "@type": "Organization",
       "@id": "https://www.lessismoreph.online/#organization",
       "name": "Less Is More Personalized Gifts",
-      "alternateName": ["Less Is More Gifts", "LIM Gifts"],
+      "alternateName": ["Less Is More Gifts", "Less Is More Personalized Designs", "LIM Gifts"],
       "url": "https://www.lessismoreph.online",
       "logo": {
         "@type": "ImageObject",
@@ -63,6 +63,7 @@
       "currenciesAccepted": "PHP",
       "logo": "https://www.lessismoreph.online/assets/images/logo-main.png",
       "image": "https://www.lessismoreph.online/assets/images/hero-family.jpg",
+      "address": { "@type": "PostalAddress", "addressCountry": "PH" },
       "areaServed": { "@type": "Country", "name": "Philippines" },
       "sameAs": ["https://www.facebook.com/profile.php?id=100064516277140"],
       "aggregateRating": {
@@ -92,7 +93,7 @@
             "price": "199",
             "priceCurrency": "PHP",
             "availability": "https://schema.org/InStock",
-            "url": "https://www.lessismoreph.online/order.html"
+            "url": "https://www.lessismoreph.online/order"
           },
           {
             "@type": "Offer",
@@ -101,7 +102,7 @@
             "price": "299",
             "priceCurrency": "PHP",
             "availability": "https://schema.org/InStock",
-            "url": "https://www.lessismoreph.online/order.html"
+            "url": "https://www.lessismoreph.online/order"
           },
           {
             "@type": "Offer",
@@ -110,7 +111,7 @@
             "price": "1999",
             "priceCurrency": "PHP",
             "availability": "https://schema.org/InStock",
-            "url": "https://www.lessismoreph.online/order.html"
+            "url": "https://www.lessismoreph.online/order"
           }
         ]
       }
@@ -136,10 +137,10 @@
       "about": { "@id": "https://www.lessismoreph.online/#business" },
       "inLanguage": "en-PH",
       "datePublished": "2026-01-01",
-      "dateModified": "2026-06-18",
+      "dateModified": "2026-12-17",
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": [".hero__title", ".hero__sub", ".order-header__title"]
+        "cssSelector": [".hero__headline", ".hero__sub", ".qa-q", ".qa-a"]
       }
     },
 
@@ -167,26 +168,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How long does it take to get a personalized song in the Philippines?",
+          "name": "What is Less Is More Gifts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lyrics take 30 minutes to 1 hour. Song production takes approximately 3 hours. Total turnaround is within 24 hours of your order from Less Is More Gifts."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I receive my personalized song?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We deliver your finished MP3 via email or Google Drive link. Just include your email address when you place your order."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I have to pay before I receive my personalized song?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No payment upfront. Less Is More Gifts creates your song first. You only pay after you hear it and love it. No risk at all."
+            "text": "Less Is More Gifts is a personalized gift shop in the Philippines that has been making custom gifts since 2014. We write and produce original personalized songs for birthdays, anniversaries, weddings, Mother's Day, Father's Day, graduations, church communities and small businesses, starting at ₱199."
           }
         },
         {
@@ -194,7 +179,39 @@
           "name": "How much does a personalized song cost in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Less Is More Gifts offers three packages: Bundle (₱199) — 2 personalized songs; Slideshow (₱299) — 1 song plus a Ken Burns photo slideshow video; Cinematic (₱1,999) — a full custom music video production."
+            "text": "At Less Is More Gifts, personalized songs start at ₱199. The Bundle is ₱199 for 2 personalized songs. The Slideshow Video is ₱299 for 1 song plus a photo slideshow video. The Cinematic package is ₱1,999 for 1 song with a full music video."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to get a personalized song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Songs are delivered within 24 hours of your order. Lyrics take 30 minutes to 1 hour and song production takes about 3 hours, depending on our order queue. Video packages take longer: the Slideshow Video is delivered within 3 days and the Cinematic music video within 5 to 7 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to pay before I receive my personalized song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no payment upfront. We create your song first, and you pay only after you hear it and love it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I order a personalized song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fill out the order form on this website: choose the occasion, the music style and your package, then tell us the story you want in the song. After you submit, send your Order ID to us on Facebook Messenger and we will confirm your order within 24 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How will I receive my personalized song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We send your finished song as an MP3 by email or as a Google Drive link, so include your email address when you order. Video packages also come with an MP4 file."
           }
         },
         {
@@ -202,7 +219,15 @@
           "name": "Can a personalized song be in Filipino or Tagalog?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We write personalized songs in Filipino / Tagalog, English, or a mix of both — whatever feels most personal to you."
+            "text": "Yes. We write personalized songs in Filipino (Tagalog), English, or a mix of both, whichever feels most personal to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I ask for changes to my song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Bundle and Slideshow Video packages include 2 free revisions per song, and the Cinematic package includes 3 free revisions."
           }
         },
         {
@@ -210,7 +235,15 @@
           "name": "Can I get a custom business jingle in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Less Is More Gifts creates custom business jingles for small businesses in the Philippines. A catchy, memorable jingle makes your brand unforgettable. Starting at ₱199."
+            "text": "Yes. Less Is More Gifts creates custom jingles for small businesses in the Philippines. Tell us what your business does and the message you want customers to remember, and we turn it into a catchy jingle. Jingles start at ₱199."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I send photos for my song video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. For the Slideshow Video and Cinematic packages, send your photos through a Google Drive link, Facebook Messenger or email after ordering. You can send them later, there is no rush."
           }
         },
         {
@@ -218,15 +251,7 @@
           "name": "How can I contact Less Is More Gifts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The fastest way is through Facebook Messenger at facebook.com/share/1F7CRmAGyp/. You can also email lessizmore.ph@gmail.com."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I send photos for a personalized song video?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. For Slideshow and Cinematic packages, send your photos via Google Drive link, Facebook Messenger, or email after ordering. You can send them later — no rush."
+            "text": "The fastest way is Facebook Messenger. You can also email lessizmore.ph@gmail.com."
           }
         }
       ]
@@ -248,7 +273,7 @@
           "position": "1",
           "name": "Tell Us Your Story",
           "text": "Share the details — the recipient's name, the occasion, key memories, and the feeling you want to capture. The more you share, the more personal the song.",
-          "url": "https://www.lessismoreph.online/order.html"
+          "url": "https://www.lessismoreph.online/order"
         },
         {
           "@type": "HowToStep",
@@ -838,6 +863,23 @@ a { color: inherit; text-decoration: none; }
 .cta-sub { color: rgba(248,243,236,.55); max-width: 50ch; margin: 0 auto 36px; line-height: 1.75; position: relative; font-size: 16px; }
 .cta-section .btn-primary { font-size: 14px; padding: 16px 40px; position: relative; }
 .cta-email { color: rgba(248,243,236,.35); font-size: 13px; margin-top: 18px; position: relative; }
+
+/* ============================================================
+   FAQ SECTION (qa- prefix: the floating FAQ popup owns .faq-*)
+   ============================================================ */
+.qa-section { background: var(--cream-dark); }
+.qa-list { max-width: 820px; margin: 44px auto 0; }
+.qa-item { background: var(--white); border: 1px solid var(--cream-mid); border-radius: 5px; margin-bottom: 10px; }
+.qa-item summary { position: relative; cursor: pointer; list-style: none; padding: 18px 52px 18px 20px; }
+.qa-item summary::-webkit-details-marker { display: none; }
+.qa-item summary::after {
+  content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  font-size: 24px; font-weight: 300; line-height: 1; color: var(--gold);
+}
+.qa-item[open] summary::after { content: '\2013'; }
+.qa-q { font-family: var(--display); font-size: clamp(18px,2.2vw,22px); font-weight: 600; line-height: 1.3; color: var(--brown-deep); }
+.qa-a { padding: 0 20px 20px; font-size: 15px; line-height: 1.75; color: var(--brown); }
+.qa-a a { color: var(--gold); font-weight: 700; text-decoration: underline; }
 
 /* ============================================================
    FOOTER
@@ -1451,6 +1493,65 @@ footer {
 </section>
 
 <!-- ============================================================
+     FAQ (visible on the page; the FAQPage structured data in <head> repeats these answers)
+     ============================================================ -->
+<section class="section qa-section" id="faq" aria-labelledby="qa-title">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;">
+      <p class="eyebrow">Questions &amp; Answers</p>
+      <h2 class="h2" id="qa-title" style="text-align:center;">Frequently Asked <em>Questions</em></h2>
+      <p class="lead" style="margin:14px auto 0;text-align:center;">Quick answers about ordering a personalized song from Less Is More Gifts.</p>
+    </div>
+    <div class="qa-list">
+      <details class="qa-item" open>
+        <summary><h3 class="qa-q">What is Less Is More Gifts?</h3></summary>
+        <p class="qa-a">Less Is More Gifts is a personalized gift shop in the Philippines that has been making custom gifts since 2014. We write and produce original personalized songs for birthdays, anniversaries, weddings, Mother's Day, Father's Day, graduations, church communities and small businesses, starting at ₱199.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">How much does a personalized song cost in the Philippines?</h3></summary>
+        <p class="qa-a">At Less Is More Gifts, personalized songs start at ₱199. The Bundle is ₱199 for 2 personalized songs. The Slideshow Video is ₱299 for 1 song plus a photo slideshow video. The Cinematic package is ₱1,999 for 1 song with a full music video.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">How long does it take to get a personalized song?</h3></summary>
+        <p class="qa-a">Songs are delivered within 24 hours of your order. Lyrics take 30 minutes to 1 hour and song production takes about 3 hours, depending on our order queue. Video packages take longer: the Slideshow Video is delivered within 3 days and the Cinematic music video within 5 to 7 days.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">Do I have to pay before I receive my personalized song?</h3></summary>
+        <p class="qa-a">No. There is no payment upfront. We create your song first, and you pay only after you hear it and love it.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">How do I order a personalized song?</h3></summary>
+        <p class="qa-a">Fill out the <a href="order.html">order form</a> on this website: choose the occasion, the music style and your package, then tell us the story you want in the song. After you submit, send your Order ID to us on Facebook Messenger and we will confirm your order within 24 hours.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">How will I receive my personalized song?</h3></summary>
+        <p class="qa-a">We send your finished song as an MP3 by email or as a Google Drive link, so include your email address when you order. Video packages also come with an MP4 file.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">Can a personalized song be in Filipino or Tagalog?</h3></summary>
+        <p class="qa-a">Yes. We write personalized songs in Filipino (Tagalog), English, or a mix of both, whichever feels most personal to you.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">Can I ask for changes to my song?</h3></summary>
+        <p class="qa-a">Yes. The Bundle and Slideshow Video packages include 2 free revisions per song, and the Cinematic package includes 3 free revisions.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">Can I get a custom business jingle in the Philippines?</h3></summary>
+        <p class="qa-a">Yes. Less Is More Gifts creates custom jingles for small businesses in the Philippines. Tell us what your business does and the message you want customers to remember, and we turn it into a catchy jingle. Jingles start at ₱199.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">Can I send photos for my song video?</h3></summary>
+        <p class="qa-a">Yes. For the Slideshow Video and Cinematic packages, send your photos through a Google Drive link, Facebook Messenger or email after ordering. You can send them later, there is no rush.</p>
+      </details>
+      <details class="qa-item">
+        <summary><h3 class="qa-q">How can I contact Less Is More Gifts?</h3></summary>
+        <p class="qa-a">The fastest way is <a href="https://m.me/100064516277140" target="_blank" rel="noopener">Facebook Messenger</a>. You can also email <a href="mailto:lessizmore.ph@gmail.com">lessizmore.ph@gmail.com</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      CTA BANNER
      ============================================================ -->
 <section class="cta-section" id="order" aria-labelledby="cta-title">
@@ -1461,7 +1562,7 @@ footer {
       <p class="cta-sub">Fill out our quick order form — tell us the occasion, the recipient, and a few details. We'll get back to you within 24 hours.</p>
       <a href="order.html" class="btn btn-primary" style="font-size:16px;padding:18px 48px;">
         Order Now →
-      </button>
+      </a>
       <p class="cta-email">
         Or reach us directly on
         <a href="https://m.me/100064516277140" target="_blank" rel="noopener" style="color:rgba(240,222,184,.55);text-decoration:underline;">Facebook Messenger</a>
@@ -1484,6 +1585,7 @@ footer {
     <div class="footer-links">
       <a href="https://www.facebook.com/profile.php?id=100064516277140" target="_blank" rel="noopener">Facebook</a>
       <a href="mailto:lessizmore.ph@gmail.com">Email</a>
+      <a href="#faq">FAQ</a>
       <a href="reviews.html">Leave a Review</a>
     </div>
     <div class="footer-built">
